@@ -1,0 +1,130 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Communication.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Capabilities.xml">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/v2/api/$metadata">
+        <edmx:Include Namespace="api" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+            <!-- Encabezado del Object Page -->
+            <Annotations Target="api.Clase">
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Clase" />
+                        <PropertyValue Property="TypeNamePlural" String="Clases" />
+
+                        <!-- Título: la descripción de la clase -->
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="descripcion" />
+                            </Record>
+                        </PropertyValue>                       
+                    </Record>
+                </Annotation>
+
+                <!-- Columnas del List Report -->
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="ID" />
+                            <PropertyValue Property="Value" Path="ID" />
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Descripción" />
+                            <PropertyValue Property="Value" Path="descripcion" />
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Por defecto" />
+                            <PropertyValue Property="Value" Path="porDefecto" />
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Visible" />
+                            <PropertyValue Property="Value" Path="visible" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+                <!-- Filtros del LR -->
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>descripcion</PropertyPath>
+                        <PropertyPath>porDefecto</PropertyPath>
+                        <PropertyPath>visible</PropertyPath>
+                    </Collection>
+                </Annotation>
+
+                <!-- Sección principal de la OP (también usada en Crear) -->
+                <Annotation Term="UI.FieldGroup" Qualifier="Main">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="ID" />
+                                    <PropertyValue Property="Value" Path="ID" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Descripción" />
+                                    <PropertyValue Property="Value" Path="descripcion" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Por defecto" />
+                                    <PropertyValue Property="Value" Path="porDefecto" />
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Visible" />
+                                    <PropertyValue Property="Value" Path="visible" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="GeneralInformation" />
+                            <PropertyValue Property="Label" String="Información general" />
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Main" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+
+            <!-- Etiquetas -->
+            <Annotations Target="api.Clase/ID">
+                <Annotation Term="Common.Label" String="ID" />
+            </Annotations>
+            <Annotations Target="api.Clase/descripcion">
+                <Annotation Term="Common.Label" String="Descripción" />
+            </Annotations>
+            <Annotations Target="api.Clase/porDefecto">
+                <Annotation Term="Common.Label" String="Por defecto" />
+            </Annotations>
+            <Annotations Target="api.Clase/visible">
+                <Annotation Term="Common.Label" String="Visible" />
+            </Annotations>
+
+            <Annotations Target="api.EntityContainer/Clase">
+                <Annotation Term="Capabilities.SearchRestrictions">
+                    <Record Type="Capabilities.SearchRestrictionsType">
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+            
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

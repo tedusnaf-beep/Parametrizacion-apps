@@ -1,0 +1,28 @@
+{
+  "generationParameters": {
+    "generationDate": "Tue Mar 17 2026 15:30:46 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://red-electrica-corporacion-sa-ateneadev-atenea-cap-dev-p239decf2.cfapps.eu10.hana.ondemand.com/odata/v4/parametrizacion",
+    "appName": "plazos",
+    "appTitle": "Plazos",
+    "appDescription": "",
+    "appNamespace": "com.redeia.parametrizacion",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.136.11",
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.21.0",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "Plazos"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

@@ -1,0 +1,1917 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="api" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="Eficiencias" EntityType="api.Eficiencias"/>
+                <EntitySet Name="Usuarios" EntityType="api.Usuarios"/>
+                <EntitySet Name="UsuariosJefeDepartamentos" EntityType="api.UsuariosJefeDepartamentos"/>
+                <EntitySet Name="Padjs" EntityType="api.Padjs"/>
+                <EntitySet Name="Solpeds" EntityType="api.Solpeds"/>
+                <EntitySet Name="VariantesPajds" EntityType="api.VariantesPajds"/>
+                <EntitySet Name="VariantesSolpeds" EntityType="api.VariantesSolpeds"/>
+                <EntitySet Name="CuerpoVariantes" EntityType="api.CuerpoVariantes"/>
+                <EntitySet Name="Ofertas" EntityType="api.Ofertas"/>
+                <EntitySet Name="AdjudicadosProvSoci" EntityType="api.AdjudicadosProvSoci"/>
+                <EntitySet Name="Estados" EntityType="api.Estados"/>
+                <EntitySet Name="LibroContratas" EntityType="api.LibroContratas"/>
+                <EntitySet Name="Condiciones" EntityType="api.Condiciones"/>
+                <EntitySet Name="PropuestasServicios" EntityType="api.PropuestasServicios"/>
+                <EntitySet Name="Parametrizaciones" EntityType="api.Parametrizaciones"/>
+                <EntitySet Name="Pedidos" EntityType="api.Pedidos"/>
+                <EntitySet Name="Tipo" EntityType="api.Tipo"/>
+                <EntitySet Name="Clase" EntityType="api.Clase"/>
+                <EntitySet Name="LogsPadjs" EntityType="api.LogsPadjs"/>
+                <EntitySet Name="ComiteDeCompras" EntityType="api.ComiteDeCompras"/>
+                <EntitySet Name="ConsejoDeAdministracion" EntityType="api.ConsejoDeAdministracion"/>
+                <EntitySet Name="TipoPadjs" EntityType="api.TipoPadjs"/>
+                <EntitySet Name="Modalidad" EntityType="api.Modalidad"/>
+                <EntitySet Name="LogsProcesoAutomatico" EntityType="api.LogsProcesoAutomatico"/>
+                <EntitySet Name="TextoAutomatizaciones" EntityType="api.TextoAutomatizaciones"/>
+                <EntitySet Name="FormasPago" EntityType="api.FormasPago"/>
+                <EntitySet Name="JustificacionVersion" EntityType="api.JustificacionVersion"/>
+                <EntitySet Name="Moneda" EntityType="api.Moneda"/>
+                <EntitySet Name="LogsCreaccionPedidos" EntityType="api.LogsCreaccionPedidos"/>
+                <EntitySet Name="LogsChangesPadj" EntityType="api.LogsChangesPadj"/>
+                <EntitySet Name="LogsEnvioCorreo" EntityType="api.LogsEnvioCorreo"/>
+                <EntitySet Name="MarcarIncompleta" EntityType="api.MarcarIncompleta"/>
+                <EntitySet Name="EstadoComiteConsejo" EntityType="api.EstadoComiteConsejo"/>
+                <EntitySet Name="EstadosSOLPED" EntityType="api.EstadosSOLPED"/>
+                <EntitySet Name="DocumentosPADJ" EntityType="api.DocumentosPADJ"/>
+                <EntitySet Name="DocumentosConsejo" EntityType="api.DocumentosConsejo"/>
+                <EntitySet Name="DocumentosComite" EntityType="api.DocumentosComite"/>
+                <EntitySet Name="GuiaEstilosPADJ" EntityType="api.GuiaEstilosPADJ"/>
+                <EntitySet Name="UsuariosDirecAprovi" EntityType="api.UsuariosDirecAprovi"/>
+                <EntitySet Name="getResumenPorMes" EntityType="api.getResumenPorMes"/>
+                <EntitySet Name="LogsPadjsEstadoPADJ" EntityType="api.LogsPadjsEstadoPADJ"/>
+                <EntitySet Name="datosSolpedPadjsAprobadas" EntityType="api.datosSolpedPadjsAprobadas"/>
+                <FunctionImport Name="insertSolpeds" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.Solpeds)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="listarPadj" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="userMail" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="flagPadjInstrumental" Type="Edm.Boolean" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="esPadjRef" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="numpadj" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="userMail" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="updateOfertas" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.Ofertas)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="updateSolpeds" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.Solpeds)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="updateEficiencias" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.Eficiencias)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="aprobacion" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.Padjs)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="devolucion" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="api.Padjs" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="email" ReturnType="api.oMessage" m:HttpMethod="POST"/>
+                <FunctionImport Name="retryOrders" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.oRetryOrdes)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="vincularComiteConsejo" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.aPADJsComiteConsejo)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="desvincularComiteConsejo" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.aPADJsDesvincularConsejo)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="deleteVersion" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.oDeleteVersion)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="GETdocumentManagement" ReturnType="Collection(Edm.String)" m:HttpMethod="GET"/>
+                <FunctionImport Name="robotAprobar" m:HttpMethod="POST"/>
+                <FunctionImport Name="gw" ReturnType="Collection(Edm.String)" m:HttpMethod="POST"/>
+                <FunctionImport Name="logicaGW" ReturnType="Collection(Edm.String)" m:HttpMethod="POST"/>
+                <FunctionImport Name="logicaPadj" ReturnType="Collection(Edm.String)" m:HttpMethod="POST"/>
+                <FunctionImport Name="pruebaCorreo" m:HttpMethod="POST"/>
+                <FunctionImport Name="getLicita" ReturnType="Collection(Edm.String)" m:HttpMethod="POST"/>
+                <FunctionImport Name="gateWay2" ReturnType="Collection(Edm.String)" m:HttpMethod="GET"/>
+                <FunctionImport Name="gateWay3" ReturnType="Collection(Edm.String)" m:HttpMethod="GET"/>
+                <FunctionImport Name="documentManagement" ReturnType="Collection(Edm.String)" m:HttpMethod="GET"/>
+                <FunctionImport Name="gateWayPedidos" ReturnType="Collection(Edm.String)" m:HttpMethod="GET"/>
+                <FunctionImport Name="POSTdocumentManagement" ReturnType="Collection(Edm.String)" m:HttpMethod="GET"/>
+                <FunctionImport Name="enviarCorreoNoAdjudicatarios" ReturnType="Collection(Edm.String)" m:HttpMethod="GET"/>
+                <FunctionImport Name="checkControlPresupuestario" ReturnType="Collection(Edm.String)" m:HttpMethod="GET"/>
+                <FunctionImport Name="createFolderDMS" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="numpadj" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="ampliac" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="version" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="ID" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="updateDocuments" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="idDocument" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="id" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="usercrea" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="entidad" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="fileName" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="updateFieldsDocumentsPADJ" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="ID" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="flagAnalisisEconomico" Type="Edm.Boolean" Mode="In" Nullable="true"/>
+                    <Parameter Name="flagUOS" Type="Edm.Boolean" Mode="In" Nullable="true"/>
+                    <Parameter Name="flagAutorizacionCDA" Type="Edm.Boolean" Mode="In" Nullable="true"/>
+                    <Parameter Name="descripcion" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="updateFieldsDocumentsComiteConsejo" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="ID" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="descripcion" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="entidad" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="updateUserModify" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="ID" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="User" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="clearIsBeingModified" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="ID" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="JOBclearIsBeingModified" ReturnType="api.oMessage" m:HttpMethod="GET"/>
+                <FunctionImport Name="controlPresupuestario" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.oAprobCP)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="cargaPADJPora" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.oPADJPora)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="anularCancelarPADJs" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.AnularCancelar)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="listarPADJsComiteConsejo" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.filterPADJsComiteConsejo)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="agruparDesagruparSolpedPedidos" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="Collection(api.agruparDesagruparSolped)" Nullable="false" Mode="In"/>
+                </FunctionImport>
+                <FunctionImport Name="actualizarEstadoLicita" ReturnType="api.oMessage" m:HttpMethod="POST"/>
+                <FunctionImport Name="actualizarEstadoLicitaTotal" ReturnType="api.oMessage" m:HttpMethod="POST"/>
+                <FunctionImport Name="reasignarAprobadorActual" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="ID" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="User" Type="Edm.String" Mode="In" Nullable="true"/>
+                    <Parameter Name="userChanges" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="devolverPADJEnControlPres" ReturnType="api.oMessage" m:HttpMethod="POST">
+                    <Parameter Name="value" Type="api.Padjs" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="descargarExcel" ReturnType="api.oMessage" m:HttpMethod="POST"/>
+                <AssociationSet Name="Eficiencias_descripcion" Association="api.Eficiencias_descripcion">
+                    <End Role="Eficiencias" EntitySet="Eficiencias"/>
+                    <End Role="Parametrizaciones" EntitySet="Parametrizaciones"/>
+                </AssociationSet>
+                <AssociationSet Name="Eficiencias_padjEficiencia" Association="api.Eficiencias_padjEficiencia">
+                    <End Role="Eficiencias" EntitySet="Eficiencias"/>
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                </AssociationSet>
+                <AssociationSet Name="Usuarios_aprobaNivlJefeDep" Association="api.Usuarios_aprobaNivlJefeDep">
+                    <End Role="Usuarios" EntitySet="Usuarios"/>
+                    <End Role="UsuariosJefeDepartamentos" EntitySet="UsuariosJefeDepartamentos"/>
+                </AssociationSet>
+                <AssociationSet Name="UsuariosJefeDepartamentos_aprobaNivlDirecAprov" Association="api.UsuariosJefeDepartamentos_aprobaNivlDirecAprov">
+                    <End Role="UsuariosJefeDepartamentos" EntitySet="UsuariosJefeDepartamentos"/>
+                    <End Role="UsuariosDirecAprovi" EntitySet="UsuariosDirecAprovi"/>
+                </AssociationSet>
+                <AssociationSet Name="Padjs_estadoPADJ" Association="api.Padjs_estadoPADJ">
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                    <End Role="Estados" EntitySet="Estados"/>
+                </AssociationSet>
+                <AssociationSet Name="Padjs_codigo_Tipo" Association="api.Padjs_codigo_Tipo">
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                    <End Role="Tipo" EntitySet="Tipo"/>
+                </AssociationSet>
+                <AssociationSet Name="Padjs_codigo_Clase" Association="api.Padjs_codigo_Clase">
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                    <End Role="Clase" EntitySet="Clase"/>
+                </AssociationSet>
+                <AssociationSet Name="Padjs_modalidadContrata" Association="api.Padjs_modalidadContrata">
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                    <End Role="Modalidad" EntitySet="Modalidad"/>
+                </AssociationSet>
+                <AssociationSet Name="Padjs_verTipoJustificacionVersion" Association="api.Padjs_verTipoJustificacionVersion">
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                    <End Role="JustificacionVersion" EntitySet="JustificacionVersion"/>
+                </AssociationSet>
+                <AssociationSet Name="Padjs_comitePadj" Association="api.Padjs_comitePadj">
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                    <End Role="ComiteDeCompras" EntitySet="ComiteDeCompras"/>
+                </AssociationSet>
+                <AssociationSet Name="Padjs_consejoPadj" Association="api.Padjs_consejoPadj">
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                    <End Role="ConsejoDeAdministracion" EntitySet="ConsejoDeAdministracion"/>
+                </AssociationSet>
+                <AssociationSet Name="Solpeds_padjSolpeds" Association="api.Solpeds_padjSolpeds">
+                    <End Role="Solpeds" EntitySet="Solpeds"/>
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                </AssociationSet>
+                <AssociationSet Name="CuerpoVariantes_variantesPADJCuerpoVariantes" Association="api.CuerpoVariantes_variantesPADJCuerpoVariantes">
+                    <End Role="CuerpoVariantes" EntitySet="CuerpoVariantes"/>
+                    <End Role="VariantesPajds" EntitySet="VariantesPajds"/>
+                </AssociationSet>
+                <AssociationSet Name="CuerpoVariantes_variantesSOLPEDCuerpoVariantes" Association="api.CuerpoVariantes_variantesSOLPEDCuerpoVariantes">
+                    <End Role="CuerpoVariantes" EntitySet="CuerpoVariantes"/>
+                    <End Role="VariantesSolpeds" EntitySet="VariantesSolpeds"/>
+                </AssociationSet>
+                <AssociationSet Name="Ofertas_padjOferta" Association="api.Ofertas_padjOferta">
+                    <End Role="Ofertas" EntitySet="Ofertas"/>
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                </AssociationSet>
+                <AssociationSet Name="AdjudicadosProvSoci_padjAdjudica" Association="api.AdjudicadosProvSoci_padjAdjudica">
+                    <End Role="AdjudicadosProvSoci" EntitySet="AdjudicadosProvSoci"/>
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                </AssociationSet>
+                <AssociationSet Name="LibroContratas_adjudicaLibro" Association="api.LibroContratas_adjudicaLibro">
+                    <End Role="LibroContratas" EntitySet="LibroContratas"/>
+                    <End Role="AdjudicadosProvSoci" EntitySet="AdjudicadosProvSoci"/>
+                </AssociationSet>
+                <AssociationSet Name="Condiciones_condicFormaPago" Association="api.Condiciones_condicFormaPago">
+                    <End Role="Condiciones" EntitySet="Condiciones"/>
+                    <End Role="FormasPago" EntitySet="FormasPago"/>
+                </AssociationSet>
+                <AssociationSet Name="Condiciones_adjudiCondic" Association="api.Condiciones_adjudiCondic">
+                    <End Role="Condiciones" EntitySet="Condiciones"/>
+                    <End Role="AdjudicadosProvSoci" EntitySet="AdjudicadosProvSoci"/>
+                </AssociationSet>
+                <AssociationSet Name="PropuestasServicios_solpedPropuestasServi" Association="api.PropuestasServicios_solpedPropuestasServi">
+                    <End Role="PropuestasServicios" EntitySet="PropuestasServicios"/>
+                    <End Role="Solpeds" EntitySet="Solpeds"/>
+                </AssociationSet>
+                <AssociationSet Name="Pedidos_padjPedidos" Association="api.Pedidos_padjPedidos">
+                    <End Role="Pedidos" EntitySet="Pedidos"/>
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                </AssociationSet>
+                <AssociationSet Name="LogsPadjs_padjsLogs" Association="api.LogsPadjs_padjsLogs">
+                    <End Role="LogsPadjs" EntitySet="LogsPadjs"/>
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                </AssociationSet>
+                <AssociationSet Name="DocumentosPADJ_idPADJAsociada" Association="api.DocumentosPADJ_idPADJAsociada">
+                    <End Role="DocumentosPADJ" EntitySet="DocumentosPADJ"/>
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                </AssociationSet>
+                <AssociationSet Name="DocumentosConsejo_idConsejoAsociado" Association="api.DocumentosConsejo_idConsejoAsociado">
+                    <End Role="DocumentosConsejo" EntitySet="DocumentosConsejo"/>
+                    <End Role="ConsejoDeAdministracion" EntitySet="ConsejoDeAdministracion"/>
+                </AssociationSet>
+                <AssociationSet Name="DocumentosComite_idComiteAsociado" Association="api.DocumentosComite_idComiteAsociado">
+                    <End Role="DocumentosComite" EntitySet="DocumentosComite"/>
+                    <End Role="ComiteDeCompras" EntitySet="ComiteDeCompras"/>
+                </AssociationSet>
+                <AssociationSet Name="LogsPadjsEstadoPADJ_padjsLogs" Association="api.LogsPadjsEstadoPADJ_padjsLogs">
+                    <End Role="LogsPadjsEstadoPADJ" EntitySet="LogsPadjsEstadoPADJ"/>
+                    <End Role="Padjs" EntitySet="Padjs"/>
+                </AssociationSet>
+                <AssociationSet Name="LogsPadjsEstadoPADJ_estadoPADJ" Association="api.LogsPadjsEstadoPADJ_estadoPADJ">
+                    <End Role="LogsPadjsEstadoPADJ" EntitySet="LogsPadjsEstadoPADJ"/>
+                    <End Role="Estados" EntitySet="Estados"/>
+                </AssociationSet>
+                <AssociationSet Name="datosSolpedPadjsAprobadas_codigo_Tipo" Association="api.datosSolpedPadjsAprobadas_codigo_Tipo">
+                    <End Role="datosSolpedPadjsAprobadas" EntitySet="datosSolpedPadjsAprobadas"/>
+                    <End Role="Tipo" EntitySet="Tipo"/>
+                </AssociationSet>
+                <AssociationSet Name="datosSolpedPadjsAprobadas_codigo_Clase" Association="api.datosSolpedPadjsAprobadas_codigo_Clase">
+                    <End Role="datosSolpedPadjsAprobadas" EntitySet="datosSolpedPadjsAprobadas"/>
+                    <End Role="Clase" EntitySet="Clase"/>
+                </AssociationSet>
+                <AssociationSet Name="datosSolpedPadjsAprobadas_verTipoJustificacionVersion" Association="api.datosSolpedPadjsAprobadas_verTipoJustificacionVersion">
+                    <End Role="datosSolpedPadjsAprobadas" EntitySet="datosSolpedPadjsAprobadas"/>
+                    <End Role="JustificacionVersion" EntitySet="JustificacionVersion"/>
+                </AssociationSet>
+                <AssociationSet Name="datosSolpedPadjsAprobadas_modalidadContrata" Association="api.datosSolpedPadjsAprobadas_modalidadContrata">
+                    <End Role="datosSolpedPadjsAprobadas" EntitySet="datosSolpedPadjsAprobadas"/>
+                    <End Role="Modalidad" EntitySet="Modalidad"/>
+                </AssociationSet>
+            </EntityContainer>
+            <EntityType Name="Eficiencias">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fechaCrea" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="descripcionOtros" Type="Edm.String" MaxLength="255"/>
+                <Property Name="codEfic" Type="Edm.Int32"/>
+                <NavigationProperty Name="descripcion" Relationship="api.Eficiencias_descripcion" FromRole="Eficiencias" ToRole="Parametrizaciones"/>
+                <Property Name="descripcion_ID" Type="Edm.Int32"/>
+                <Property Name="importe" Type="Edm.Decimal" Scale="2" Precision="11"/>
+                <Property Name="userChanges" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="padjEficiencia" Relationship="api.Eficiencias_padjEficiencia" FromRole="Eficiencias" ToRole="Padjs"/>
+                <Property Name="padjEficiencia_ID" Type="Edm.Guid"/>
+                <Property Name="descParametri" Type="Edm.String" MaxLength="255"/>
+            </EntityType>
+            <EntityType Name="Usuarios">
+                <Key>
+                    <PropertyRef Name="correo"/>
+                </Key>
+                <Property Name="correo" Type="Edm.String" MaxLength="250" Nullable="false"/>
+                <Property Name="usuario" Type="Edm.String" MaxLength="30"/>
+                <Property Name="nombreUsuario" Type="Edm.String" MaxLength="100"/>
+                <Property Name="coordinador" Type="Edm.Boolean"/>
+                <NavigationProperty Name="aprobaNivlJefeDep" Relationship="api.Usuarios_aprobaNivlJefeDep" FromRole="Usuarios" ToRole="UsuariosJefeDepartamentos"/>
+                <Property Name="aprobaNivlJefeDep_correo" Type="Edm.String" MaxLength="250"/>
+                <Property Name="nombreJefeDepartamento" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="UsuariosJefeDepartamentos">
+                <Key>
+                    <PropertyRef Name="correo"/>
+                </Key>
+                <Property Name="correo" Type="Edm.String" MaxLength="250" Nullable="false"/>
+                <Property Name="usuario" Type="Edm.String" MaxLength="30"/>
+                <Property Name="nombreUsuario" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="aprobaNivlDirecAprov" Relationship="api.UsuariosJefeDepartamentos_aprobaNivlDirecAprov" FromRole="UsuariosJefeDepartamentos" ToRole="UsuariosDirecAprovi"/>
+                <Property Name="aprobaNivlDirecAprov_correo" Type="Edm.String" MaxLength="250"/>
+                <Property Name="materiales" Type="Edm.Boolean"/>
+                <Property Name="servicios" Type="Edm.Boolean"/>
+                <Property Name="nombreDirecAprov" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="Padjs">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="numpadj" Type="Edm.Int32"/>
+                <Property Name="ampliac" Type="Edm.Int32"/>
+                <Property Name="version" Type="Edm.Int32"/>
+                <NavigationProperty Name="estadoPADJ" Relationship="api.Padjs_estadoPADJ" FromRole="Padjs" ToRole="Estados"/>
+                <Property Name="estadoPADJ_ID" Type="Edm.Int32"/>
+                <Property Name="descripcionpdj" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="descripcionBreve" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="descripAdicional" Type="Edm.String"/>
+                <Property Name="horaCreacion" Type="Edm.Time"/>
+                <Property Name="fecha_inicio" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fecha_fin" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fechaAprobacion" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fecCrea" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fecModifica" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="usercrea" Type="Edm.String" MaxLength="30"/>
+                <Property Name="flagPADJSecreta" Type="Edm.Boolean"/>
+                <Property Name="userPADJSecreta" Type="Edm.String" MaxLength="30"/>
+                <NavigationProperty Name="codigo_Tipo" Relationship="api.Padjs_codigo_Tipo" FromRole="Padjs" ToRole="Tipo"/>
+                <Property Name="codigo_Tipo_ID" Type="Edm.Int32"/>
+                <NavigationProperty Name="codigo_Clase" Relationship="api.Padjs_codigo_Clase" FromRole="Padjs" ToRole="Clase"/>
+                <Property Name="codigo_Clase_ID" Type="Edm.Int32"/>
+                <Property Name="justControlCalif" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ofertasDetalleSoli" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="ofertasEnvioCorreo" Type="Edm.Boolean"/>
+                <Property Name="flagInfoCompletaCorreo" Type="Edm.Boolean"/>
+                <Property Name="flagEnvioPuntTecn" Type="Edm.Boolean"/>
+                <NavigationProperty Name="modalidadContrata" Relationship="api.Padjs_modalidadContrata" FromRole="Padjs" ToRole="Modalidad"/>
+                <Property Name="modalidadContrata_ID" Type="Edm.Int32"/>
+                <Property Name="visadoCoordinador" Type="Edm.String" MaxLength="100"/>
+                <Property Name="nivel1Aprobacion" Type="Edm.String" MaxLength="100"/>
+                <Property Name="licitaPrecio" Type="Edm.Boolean"/>
+                <Property Name="licitaBaremo" Type="Edm.Boolean"/>
+                <Property Name="codCondic" Type="Edm.Boolean"/>
+                <Property Name="numComCom" Type="Edm.Int32"/>
+                <Property Name="numConAdm" Type="Edm.Int32"/>
+                <Property Name="planCompras" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="imp_comparaAct" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="imp_comparaAnt" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="inflacionPeriodo" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="inflacionPercent" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="imp_comparaPorcent" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="variacion" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="imp_variacion" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="evol_ipc" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="diferencia_ipc" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="ofertaAdjudic" Type="Edm.Boolean"/>
+                <Property Name="totalPedidos" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="totalAdjudicacion" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="totalDesviacion" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="totalEfici" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="zznumpadjvin" Type="Edm.Int32"/>
+                <Property Name="zzampliazvin" Type="Edm.Int32"/>
+                <Property Name="zzversionvin" Type="Edm.Int32"/>
+                <Property Name="padj_inicial" Type="Edm.String" MaxLength="12"/>
+                <Property Name="clas_ampliac" Type="Edm.Int32"/>
+                <Property Name="observaciones" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="aclaraciones" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="seguiProveedor" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="criterAdjudicacion" Type="Edm.String"/>
+                <Property Name="analisisEconomico" Type="Edm.String"/>
+                <Property Name="txtAdiciComplemen" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="invitaProveedor" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="antecedente" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="justSuministro" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="justAmpliacion" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="justPADJ" Type="Edm.String"/>
+                <Property Name="zsobrecoste" Type="Edm.String" MaxLength="7"/>
+                <Property Name="zimp_sobrecoste" Type="Edm.String" MaxLength="19"/>
+                <Property Name="flagESG" Type="Edm.Boolean"/>
+                <Property Name="zimp_sobrecoste_ESG" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="zpercent_sobrecoste_ESG" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="licitacion" Type="Edm.String" MaxLength="50"/>
+                <Property Name="licitacionExterna" Type="Edm.String" MaxLength="25"/>
+                <Property Name="estadoLicita" Type="Edm.String" MaxLength="50"/>
+                <Property Name="fechaPublicacionLicita" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fechaAperturaOfer" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fechaEnvio" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="condicionantes" Type="Edm.String" MaxLength="150"/>
+                <Property Name="importeTotal" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="sociedad" Type="Edm.String" MaxLength="50"/>
+                <Property Name="idPADJVinculada" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ampImporteInicialAdjudi" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteInicialPedidos" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteAmpliAnterior" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteAmpliAnteriorPedidos" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPercentAmpliAnterior" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPercentAmpliAnteriorPedidos" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteAmpliActual" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteAmpliActualPedidos" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPercentAmpliActual" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPercentAmpliActualPedidos" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteTotal" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteTotalPedidos" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPercentTotal" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPercentTotalPedidos" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteTotActualiSinActual" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteTotActualiConActual" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPadjInicial" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ampSuministro" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="ampOfertasDetalleInicial" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="asuntoAprobacion" Type="Edm.String" MaxLength="250"/>
+                <Property Name="aprobAprobadorActual" Type="Edm.String" MaxLength="50"/>
+                <Property Name="nivelDeAutorizacion" Type="Edm.String" MaxLength="1"/>
+                <Property Name="nivelDeAutorizacionFinal" Type="Edm.String" MaxLength="50"/>
+                <Property Name="etapaProceso" Type="Edm.String" MaxLength="50"/>
+                <Property Name="aprobProceso" Type="Edm.String" MaxLength="2"/>
+                <Property Name="aprobOrden" Type="Edm.Int32"/>
+                <Property Name="paraAprobacionComiteCompras" Type="Edm.Boolean"/>
+                <Property Name="paraAprobacionConsejoAdmin" Type="Edm.Boolean"/>
+                <Property Name="importeAutorizadoConsejoAdmin" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="fechaAutorizacionConsejoAdmin" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="ampIdPadjInicial" Type="Edm.String" MaxLength="250"/>
+                <Property Name="verTotalAdjIndicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verTotalDesvMediaInicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verTotalDiferencia" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verTotalDiferenciaConDesvio" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verImporteTotal" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verImporteDesvioTotalInicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verJustificacionVersion" Type="Edm.String" MaxLength="5000"/>
+                <NavigationProperty Name="verTipoJustificacionVersion" Relationship="api.Padjs_verTipoJustificacionVersion" FromRole="Padjs" ToRole="JustificacionVersion"/>
+                <Property Name="verTipoJustificacionVersion_ID" Type="Edm.Int32"/>
+                <Property Name="verFlagCriteriosAdj" Type="Edm.Boolean"/>
+                <Property Name="verFlagAnalisisEco" Type="Edm.Boolean"/>
+                <Property Name="verFlagInformacionAd" Type="Edm.Boolean"/>
+                <Property Name="verFlagSuministro" Type="Edm.Boolean"/>
+                <Property Name="padjInicialID" Type="Edm.String"/>
+                <NavigationProperty Name="oferSolic" Relationship="api.Ofertas_padjOferta" FromRole="Padjs" ToRole="Ofertas"/>
+                <NavigationProperty Name="solpedsPadj" Relationship="api.Solpeds_padjSolpeds" FromRole="Padjs" ToRole="Solpeds"/>
+                <NavigationProperty Name="eficiPadj" Relationship="api.Eficiencias_padjEficiencia" FromRole="Padjs" ToRole="Eficiencias"/>
+                <NavigationProperty Name="zzsociedad" Relationship="api.AdjudicadosProvSoci_padjAdjudica" FromRole="Padjs" ToRole="AdjudicadosProvSoci"/>
+                <NavigationProperty Name="logsPadj" Relationship="api.LogsPadjs_padjsLogs" FromRole="Padjs" ToRole="LogsPadjs"/>
+                <NavigationProperty Name="pedidosPadj" Relationship="api.Pedidos_padjPedidos" FromRole="Padjs" ToRole="Pedidos"/>
+                <NavigationProperty Name="comitePadj" Relationship="api.Padjs_comitePadj" FromRole="Padjs" ToRole="ComiteDeCompras"/>
+                <Property Name="comitePadj_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="consejoPadj" Relationship="api.Padjs_consejoPadj" FromRole="Padjs" ToRole="ConsejoDeAdministracion"/>
+                <Property Name="consejoPadj_ID" Type="Edm.Guid"/>
+                <Property Name="zzSendCartaPes" Type="Edm.Boolean"/>
+                <Property Name="flagPesame" Type="Edm.Boolean"/>
+                <Property Name="flagAmpliacion" Type="Edm.Boolean"/>
+                <Property Name="flagVersion" Type="Edm.Boolean"/>
+                <Property Name="userChanges" Type="Edm.String" MaxLength="255"/>
+                <Property Name="flagSendAprove" Type="Edm.Boolean"/>
+                <Property Name="flagModificarPrecio" Type="Edm.Boolean"/>
+                <Property Name="userReassingRobot" Type="Edm.String" MaxLength="255"/>
+                <Property Name="userRol" Type="Edm.String" MaxLength="255"/>
+                <Property Name="idDocumentManagement" Type="Edm.String" MaxLength="255"/>
+                <Property Name="flagPADJPora" Type="Edm.Boolean"/>
+                <Property Name="flagSendControlPres" Type="Edm.Boolean"/>
+                <Property Name="flagIntegra" Type="Edm.Boolean"/>
+                <Property Name="flagIsBeingModified" Type="Edm.Boolean"/>
+                <Property Name="flagModifyPriceAcumulated" Type="Edm.Boolean"/>
+                <Property Name="flagPADJInstrumental" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="Solpeds">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="numPosiSolPed" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numSolPed" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numLinea" Type="Edm.Int32"/>
+                <Property Name="preciProv" Type="Edm.String" MaxLength="30"/>
+                <Property Name="cantSolPed" Type="Edm.String" MaxLength="30"/>
+                <Property Name="preTotal" Type="Edm.String" MaxLength="30"/>
+                <Property Name="planCompras" Type="Edm.String" MaxLength="255"/>
+                <Property Name="noModtxtBreve" Type="Edm.String" MaxLength="5"/>
+                <Property Name="fechaInicio" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fechaFin" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="sociedad" Type="Edm.String" MaxLength="200"/>
+                <Property Name="instalDestino" Type="Edm.String" MaxLength="255"/>
+                <Property Name="estadoControlPresupuesto" Type="Edm.String" MaxLength="255"/>
+                <Property Name="unidadMedida" Type="Edm.String" MaxLength="20"/>
+                <Property Name="moneda" Type="Edm.String" MaxLength="20"/>
+                <Property Name="coefiBaremo" Type="Edm.String" MaxLength="30"/>
+                <Property Name="precio" Type="Edm.String" MaxLength="30"/>
+                <Property Name="codProveedor" Type="Edm.String" MaxLength="100"/>
+                <Property Name="proveedorDescr" Type="Edm.String" MaxLength="255"/>
+                <Property Name="codigoMaterial" Type="Edm.String" MaxLength="100"/>
+                <Property Name="descripMaterial" Type="Edm.String" MaxLength="100"/>
+                <Property Name="controlCalif" Type="Edm.Boolean"/>
+                <Property Name="numDocCompra" Type="Edm.String" MaxLength="30"/>
+                <Property Name="numPosDocCompra" Type="Edm.String" MaxLength="30"/>
+                <Property Name="txtBreve" Type="Edm.String" MaxLength="255"/>
+                <Property Name="cantidaAdjudi" Type="Edm.String" MaxLength="30"/>
+                <Property Name="grupoArticulo" Type="Edm.String" MaxLength="100"/>
+                <Property Name="grupoProveedor" Type="Edm.String" MaxLength="100"/>
+                <Property Name="grupoCompras" Type="Edm.String" MaxLength="50"/>
+                <Property Name="vendedor" Type="Edm.String" MaxLength="100"/>
+                <Property Name="formaPago" Type="Edm.String" MaxLength="100"/>
+                <Property Name="fechaEntrega" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="direccion" Type="Edm.String" MaxLength="150"/>
+                <Property Name="nombreDireccion" Type="Edm.String" MaxLength="150"/>
+                <Property Name="region" Type="Edm.String" MaxLength="150"/>
+                <Property Name="responsableTecnico" Type="Edm.String" MaxLength="150"/>
+                <Property Name="unOrg" Type="Edm.String" MaxLength="150"/>
+                <Property Name="libroContratasInicio" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="libroContratasFin" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="personasContradas" Type="Edm.String" MaxLength="200"/>
+                <Property Name="imputacion" Type="Edm.String" MaxLength="100"/>
+                <Property Name="claseSolped" Type="Edm.String" MaxLength="30"/>
+                <Property Name="agrupadorSolped" Type="Edm.Int32"/>
+                <Property Name="datosPersonales" Type="Edm.Boolean"/>
+                <NavigationProperty Name="padjSolpeds" Relationship="api.Solpeds_padjSolpeds" FromRole="Solpeds" ToRole="Padjs"/>
+                <Property Name="padjSolpeds_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="propuestasServiciosSolpeds" Relationship="api.PropuestasServicios_solpedPropuestasServi" FromRole="Solpeds" ToRole="PropuestasServicios"/>
+                <Property Name="nombreProveedorCorto" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="VariantesPajds">
+                <Key>
+                    <PropertyRef Name="nombreVariante"/>
+                    <PropertyRef Name="nombUsuario"/>
+                    <PropertyRef Name="aplicacion"/>
+                </Key>
+                <Property Name="nombreVariante" Type="Edm.String" MaxLength="255" Nullable="false"/>
+                <Property Name="nombUsuario" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="aplicacion" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="numeroDePADJF" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="numAmpliacionPADJF" Type="Collection(Edm.Int32)" Nullable="false"/>
+                <Property Name="numVersionPADJF" Type="Collection(Edm.Int32)" Nullable="false"/>
+                <Property Name="usuarioCreacionPADJF" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="numLicitacionPADJF" Type="Collection(Edm.Int32)" Nullable="false"/>
+                <Property Name="statusPADJF" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="fechaAprobacionDesdePADJF" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fechaAprobacionHastaPADJF" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="comisionComprasPADJF" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="consejoAdministraPADJF" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="sociedadPADJF" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="orden" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="porDefecto" Type="Edm.Boolean"/>
+                <NavigationProperty Name="columnas" Relationship="api.CuerpoVariantes_variantesPADJCuerpoVariantes" FromRole="VariantesPajds" ToRole="CuerpoVariantes"/>
+            </EntityType>
+            <EntityType Name="VariantesSolpeds">
+                <Key>
+                    <PropertyRef Name="nombreVariante"/>
+                    <PropertyRef Name="nombUsuario"/>
+                    <PropertyRef Name="aplicacion"/>
+                </Key>
+                <Property Name="nombreVariante" Type="Edm.String" MaxLength="255" Nullable="false"/>
+                <Property Name="nombUsuario" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="aplicacion" Type="Edm.String" MaxLength="50" Nullable="false"/>
+                <Property Name="I_Ekgrp" Type="Collection(Edm.String)" MaxLength="225" Nullable="false"/>
+                <Property Name="I_Matkl" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="I_EstSolped" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <Property Name="I_FecAprobacionDesde" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="I_FecAprobacionHasta" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="I_FecEntregaDesde" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="I_FecEntregaHasta" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="porDefecto" Type="Edm.Boolean"/>
+                <Property Name="orden" Type="Collection(Edm.String)" MaxLength="255" Nullable="false"/>
+                <NavigationProperty Name="columnas" Relationship="api.CuerpoVariantes_variantesSOLPEDCuerpoVariantes" FromRole="VariantesSolpeds" ToRole="CuerpoVariantes"/>
+            </EntityType>
+            <EntityType Name="CuerpoVariantes">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="name" Type="Edm.String" MaxLength="255"/>
+                <Property Name="filterProperty" Type="Edm.String" MaxLength="255"/>
+                <Property Name="filterValue" Type="Edm.String" MaxLength="255"/>
+                <Property Name="filtered" Type="Edm.Boolean"/>
+                <Property Name="sortOrder" Type="Edm.String" MaxLength="255"/>
+                <Property Name="sortProperty" Type="Edm.String" MaxLength="255"/>
+                <Property Name="sorted" Type="Edm.Boolean"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+                <Property Name="width" Type="Edm.String" MaxLength="255"/>
+                <Property Name="hAlign" Type="Edm.String" MaxLength="255"/>
+                <Property Name="orderIndex" Type="Edm.Int32"/>
+                <NavigationProperty Name="variantesPADJCuerpoVariantes" Relationship="api.CuerpoVariantes_variantesPADJCuerpoVariantes" FromRole="CuerpoVariantes" ToRole="VariantesPajds"/>
+                <Property Name="variantesPADJCuerpoVariantes_nombreVariante" Type="Edm.String" MaxLength="255"/>
+                <Property Name="variantesPADJCuerpoVariantes_nombUsuario" Type="Edm.String" MaxLength="50"/>
+                <Property Name="variantesPADJCuerpoVariantes_aplicacion" Type="Edm.String" MaxLength="50"/>
+                <NavigationProperty Name="variantesSOLPEDCuerpoVariantes" Relationship="api.CuerpoVariantes_variantesSOLPEDCuerpoVariantes" FromRole="CuerpoVariantes" ToRole="VariantesSolpeds"/>
+                <Property Name="variantesSOLPEDCuerpoVariantes_nombreVariante" Type="Edm.String" MaxLength="255"/>
+                <Property Name="variantesSOLPEDCuerpoVariantes_nombUsuario" Type="Edm.String" MaxLength="50"/>
+                <Property Name="variantesSOLPEDCuerpoVariantes_aplicacion" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="Ofertas">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="numLinea" Type="Edm.Int32"/>
+                <Property Name="numCuentaProv" Type="Edm.Int32"/>
+                <Property Name="creacionManual" Type="Edm.Boolean"/>
+                <Property Name="codProveedor" Type="Edm.String" MaxLength="100"/>
+                <Property Name="nombreProveedor" Type="Edm.String" MaxLength="200"/>
+                <Property Name="importe" Type="Edm.String" MaxLength="50"/>
+                <Property Name="moneda" Type="Edm.String" MaxLength="5"/>
+                <Property Name="nombreCortoProveedor" Type="Edm.String" MaxLength="50"/>
+                <Property Name="valorTotalOfert" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="invalidTecnicamente" Type="Edm.Boolean"/>
+                <Property Name="precioPorUnidad" Type="Edm.Decimal" Scale="2" Precision="11"/>
+                <Property Name="correo" Type="Edm.String" MaxLength="100"/>
+                <Property Name="puntuacionTecnica" Type="Edm.Decimal" Scale="2" Precision="11"/>
+                <NavigationProperty Name="padjOferta" Relationship="api.Ofertas_padjOferta" FromRole="Ofertas" ToRole="Padjs"/>
+                <Property Name="padjOferta_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="AdjudicadosProvSoci">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="codProveedor" Type="Edm.String" MaxLength="150"/>
+                <Property Name="nombreProveedor" Type="Edm.String" MaxLength="255"/>
+                <Property Name="generarPedAdbierto" Type="Edm.Boolean"/>
+                <Property Name="generarPedToma" Type="Edm.Boolean"/>
+                <Property Name="zzsociedad" Type="Edm.String" MaxLength="4"/>
+                <Property Name="precioPedido" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="moneda" Type="Edm.String" MaxLength="5"/>
+                <Property Name="vendedor" Type="Edm.String" MaxLength="100"/>
+                <Property Name="porcentDesvia" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="justDesvia" Type="Edm.String" MaxLength="100"/>
+                <Property Name="importeAdjudi" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="porcentAdjudi" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="clausulas" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="clausulasSeleccionadas" Type="Edm.String" MaxLength="255"/>
+                <Property Name="numPedidoToma" Type="Edm.String" MaxLength="255"/>
+                <Property Name="numPedidoAbierto" Type="Edm.String" MaxLength="255"/>
+                <Property Name="estadoPedido" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ampImporteInicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteAnteriores" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteTotal" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteTotalAmp" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPorcentImporteAnt" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ampPorcentPrecioPedido" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ampPorcentImpTotalAmp" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ampPorcentImpTotal" Type="Edm.String" MaxLength="255"/>
+                <Property Name="verAdjInicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verDesvioInicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verDiferencia" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="flagCreadoPA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="flagCreadoPN" Type="Edm.String" MaxLength="2555"/>
+                <Property Name="flagProovedorAnterior" Type="Edm.Boolean"/>
+                <Property Name="flagProovedorActual" Type="Edm.Boolean"/>
+                <Property Name="imputacionDesconocida" Type="Edm.Boolean"/>
+                <Property Name="flagVersionAnterior" Type="Edm.Boolean"/>
+                <NavigationProperty Name="padjAdjudica" Relationship="api.AdjudicadosProvSoci_padjAdjudica" FromRole="AdjudicadosProvSoci" ToRole="Padjs"/>
+                <Property Name="padjAdjudica_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="condicAdjudica" Relationship="api.Condiciones_adjudiCondic" FromRole="AdjudicadosProvSoci" ToRole="Condiciones"/>
+                <NavigationProperty Name="libroAdjudica" Relationship="api.LibroContratas_adjudicaLibro" FromRole="AdjudicadosProvSoci" ToRole="LibroContratas"/>
+                <Property Name="nombreProveedorCorto" Type="Edm.String" MaxLength="50"/>
+            </EntityType>
+            <EntityType Name="Estados">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="estado" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="LibroContratas">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="libroDeContratas" Type="Edm.Boolean"/>
+                <Property Name="incioPeriodoValidez" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="finPeriodoValidez" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="numeroPersContrata" Type="Edm.Int32"/>
+                <NavigationProperty Name="adjudicaLibro" Relationship="api.LibroContratas_adjudicaLibro" FromRole="LibroContratas" ToRole="AdjudicadosProvSoci"/>
+                <Property Name="adjudicaLibro_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="Condiciones">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="condicFacturacion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="condicAcuerdos" Type="Edm.String" MaxLength="255"/>
+                <Property Name="condicEnvio" Type="Edm.String" MaxLength="255"/>
+                <Property Name="condicIncoterm" Type="Edm.String" MaxLength="255"/>
+                <Property Name="condicInterlocTecnico" Type="Edm.String" MaxLength="255"/>
+                <Property Name="condicInterlocAprovis" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="condicFormaPago" Relationship="api.Condiciones_condicFormaPago" FromRole="Condiciones" ToRole="FormasPago"/>
+                <Property Name="condicFormaPago_ID" Type="Edm.Int32"/>
+                <Property Name="condicRetencion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="condicPrecioPedido" Type="Edm.Decimal" Scale="2" Precision="11"/>
+                <NavigationProperty Name="adjudiCondic" Relationship="api.Condiciones_adjudiCondic" FromRole="Condiciones" ToRole="AdjudicadosProvSoci"/>
+                <Property Name="adjudiCondic_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="PropuestasServicios">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="mdf" Type="Edm.Boolean"/>
+                <Property Name="pedido" Type="Edm.Boolean"/>
+                <Property Name="controlCalif" Type="Edm.Boolean"/>
+                <Property Name="numServicio" Type="Edm.Int32"/>
+                <Property Name="numLineaPS" Type="Edm.Int32"/>
+                <Property Name="textoBreve" Type="Edm.String" MaxLength="255"/>
+                <Property Name="cantidad" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="unidadMedida" Type="Edm.String" MaxLength="100"/>
+                <Property Name="preciProv" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="cantidaAdjudi" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="precioTotal" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="moneda" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="solpedPropuestasServi" Relationship="api.PropuestasServicios_solpedPropuestasServi" FromRole="PropuestasServicios" ToRole="Solpeds"/>
+                <Property Name="solpedPropuestasServi_ID" Type="Edm.Guid"/>
+                <Property Name="numPosiServicio" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="Parametrizaciones">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="Pedidos">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fechaCrea" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="codProveedor" Type="Edm.String" MaxLength="150"/>
+                <Property Name="nombreProveedor" Type="Edm.String" MaxLength="255"/>
+                <Property Name="zzsociedad" Type="Edm.String" MaxLength="4"/>
+                <Property Name="numPedido" Type="Edm.String" MaxLength="40"/>
+                <Property Name="vendedor" Type="Edm.String" MaxLength="30"/>
+                <Property Name="pedidoAbierto" Type="Edm.Boolean"/>
+                <Property Name="pedidoToma" Type="Edm.Boolean"/>
+                <Property Name="estadoPedido" Type="Edm.String" MaxLength="30"/>
+                <NavigationProperty Name="padjPedidos" Relationship="api.Pedidos_padjPedidos" FromRole="Pedidos" ToRole="Padjs"/>
+                <Property Name="padjPedidos_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="Tipo">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="100"/>
+                <Property Name="porDefecto" Type="Edm.Boolean"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="Clase">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="100"/>
+                <Property Name="porDefecto" Type="Edm.Boolean"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="LogsPadjs">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fechaCreaLog" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="orden" Type="Edm.Int32"/>
+                <Property Name="usuario" Type="Edm.String" MaxLength="50"/>
+                <Property Name="nombreUsuario" Type="Edm.String" MaxLength="200"/>
+                <Property Name="correo" Type="Edm.String" MaxLength="150"/>
+                <Property Name="accionEjecutada" Type="Edm.String" MaxLength="50"/>
+                <Property Name="nivelDeAutorizacion" Type="Edm.String" MaxLength="1"/>
+                <Property Name="etapaProceso" Type="Edm.String" MaxLength="50"/>
+                <Property Name="horaEnvio" Type="Edm.Time"/>
+                <Property Name="fechaEnvio" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="horaTratamiento" Type="Edm.Time"/>
+                <Property Name="fechaTratamiento" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="textoExplicativo" Type="Edm.String" MaxLength="250"/>
+                <Property Name="userCreaPADJ" Type="Edm.String" MaxLength="200"/>
+                <Property Name="numpadj" Type="Edm.Int32"/>
+                <Property Name="ampliac" Type="Edm.Int32"/>
+                <Property Name="version" Type="Edm.Int32"/>
+                <Property Name="descripcionPADJ" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="padjVersion" Type="Edm.String" MaxLength="200"/>
+                <Property Name="aprobProceso" Type="Edm.String" MaxLength="200"/>
+                <NavigationProperty Name="padjsLogs" Relationship="api.LogsPadjs_padjsLogs" FromRole="LogsPadjs" ToRole="Padjs"/>
+                <Property Name="padjsLogs_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="ComiteDeCompras">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="numeroComite" Type="Edm.Int32"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="fechas" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="extraordinario" Type="Edm.Boolean"/>
+                <Property Name="estado" Type="Edm.String" MaxLength="10"/>
+                <NavigationProperty Name="padjsComiteDeCompras" Relationship="api.Padjs_comitePadj" FromRole="ComiteDeCompras" ToRole="Padjs"/>
+            </EntityType>
+            <EntityType Name="ConsejoDeAdministracion">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="numeroConsejo" Type="Edm.Int32"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="fechas" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="extraordinario" Type="Edm.Boolean"/>
+                <Property Name="estado" Type="Edm.String" MaxLength="10"/>
+                <NavigationProperty Name="padjsConsejoDeAdministracion" Relationship="api.Padjs_consejoPadj" FromRole="ConsejoDeAdministracion" ToRole="Padjs"/>
+            </EntityType>
+            <EntityType Name="TipoPadjs">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="255"/>
+            </EntityType>
+            <EntityType Name="Modalidad">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="modalidad" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="LogsProcesoAutomatico">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fechaHora" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="licitacion" Type="Edm.String" MaxLength="500"/>
+                <Property Name="numpadj" Type="Edm.Int32"/>
+                <Property Name="ampliac" Type="Edm.Int32"/>
+                <Property Name="version" Type="Edm.Int32"/>
+                <Property Name="solped" Type="Collection(Edm.String)" MaxLength="225" Nullable="false"/>
+                <Property Name="proveedores" Type="Collection(Edm.String)" MaxLength="225" Nullable="false"/>
+                <Property Name="estado" Type="Edm.String" MaxLength="500"/>
+                <Property Name="descripcionPADJ" Type="Edm.String" MaxLength="500"/>
+                <Property Name="action" Type="Edm.String" MaxLength="255"/>
+                <Property Name="mailList" Type="Edm.String" MaxLength="255"/>
+            </EntityType>
+            <EntityType Name="TextoAutomatizaciones">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="campo" Type="Edm.String" MaxLength="100"/>
+                <Property Name="tipo" Type="Edm.String" MaxLength="100"/>
+                <Property Name="texto" Type="Edm.String" MaxLength="5000"/>
+            </EntityType>
+            <EntityType Name="FormasPago">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="texto" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="JustificacionVersion">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="texto" Type="Edm.String" MaxLength="100"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="Moneda">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="divisa" Type="Edm.String" MaxLength="100"/>
+                <Property Name="conversion" Type="Edm.Decimal" Scale="3" Precision="14"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="LogsCreaccionPedidos">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="numpadj" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ampliacion" Type="Edm.String" MaxLength="100"/>
+                <Property Name="version" Type="Edm.String" MaxLength="100"/>
+                <Property Name="accion" Type="Edm.String" MaxLength="100"/>
+                <Property Name="tipoPedido" Type="Edm.String" MaxLength="100"/>
+                <Property Name="claseDocumento" Type="Edm.String" MaxLength="100"/>
+                <Property Name="numPedido" Type="Edm.String" MaxLength="100"/>
+                <Property Name="fecha" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="hora" Type="Edm.Time"/>
+                <Property Name="estado" Type="Edm.String" MaxLength="100"/>
+                <Property Name="proveedor" Type="Edm.String" MaxLength="100"/>
+                <Property Name="sociedad" Type="Edm.String" MaxLength="100"/>
+                <Property Name="idAdjudicado" Type="Edm.String" MaxLength="100"/>
+                <Property Name="agrupadorSolped" Type="Edm.String" MaxLength="100"/>
+                <Property Name="descripcionError" Type="Collection(Edm.String)" MaxLength="5000" Nullable="false"/>
+                <Property Name="createAt" Type="Edm.DateTimeOffset" Precision="7"/>
+            </EntityType>
+            <EntityType Name="LogsChangesPadj">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="userChanges" Type="Edm.String" MaxLength="255"/>
+                <Property Name="fechaHora" Type="Edm.String" MaxLength="255"/>
+                <Property Name="campo" Type="Edm.String" MaxLength="255"/>
+                <Property Name="valorActual" Type="Edm.String"/>
+                <Property Name="valorAnterior" Type="Edm.String"/>
+                <Property Name="idPADJ" Type="Edm.String" MaxLength="255"/>
+                <Property Name="createAt" Type="Edm.DateTimeOffset" Precision="7"/>
+            </EntityType>
+            <EntityType Name="LogsEnvioCorreo">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fecha" Type="Edm.String" MaxLength="255"/>
+                <Property Name="hora" Type="Edm.String" MaxLength="255"/>
+                <Property Name="emisor" Type="Edm.String" MaxLength="255"/>
+                <Property Name="destinatarios" Type="Edm.String" MaxLength="255"/>
+                <Property Name="asuntoCorreo" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="estadoEnvio" Type="Edm.String" MaxLength="255"/>
+                <Property Name="cuerpoCorreo" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="createAt" Type="Edm.DateTimeOffset" Precision="7"/>
+            </EntityType>
+            <EntityType Name="MarcarIncompleta">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="mensaje" Type="Edm.String"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="EstadoComiteConsejo">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="mensaje" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="EstadosSOLPED">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="estado" Type="Edm.String"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="DocumentosPADJ">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fechaCrea" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="usercrea" Type="Edm.String" MaxLength="255"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="flagAnalisisEconomico" Type="Edm.Boolean"/>
+                <Property Name="flagUOS" Type="Edm.Boolean"/>
+                <Property Name="flagAutorizacionCDA" Type="Edm.Boolean"/>
+                <Property Name="fileName" Type="Edm.String"/>
+                <Property Name="document_name" Type="Edm.String"/>
+                <Property Name="document_key" Type="Edm.String"/>
+                <Property Name="document_type" Type="Edm.String"/>
+                <Property Name="type_mime" Type="Edm.String"/>
+                <Property Name="parameter_value" Type="Edm.String"/>
+                <Property Name="parameter_key" Type="Edm.String"/>
+                <Property Name="url" Type="Edm.String"/>
+                <NavigationProperty Name="idPADJAsociada" Relationship="api.DocumentosPADJ_idPADJAsociada" FromRole="DocumentosPADJ" ToRole="Padjs"/>
+                <Property Name="idPADJAsociada_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="DocumentosConsejo">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fechaCrea" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="usercrea" Type="Edm.String" MaxLength="255"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="fileName" Type="Edm.String"/>
+                <Property Name="document_name" Type="Edm.String"/>
+                <Property Name="document_key" Type="Edm.String"/>
+                <Property Name="document_type" Type="Edm.String"/>
+                <Property Name="type_mime" Type="Edm.String"/>
+                <Property Name="parameter_value" Type="Edm.String"/>
+                <Property Name="parameter_key" Type="Edm.String"/>
+                <Property Name="url" Type="Edm.String"/>
+                <NavigationProperty Name="idConsejoAsociado" Relationship="api.DocumentosConsejo_idConsejoAsociado" FromRole="DocumentosConsejo" ToRole="ConsejoDeAdministracion"/>
+                <Property Name="idConsejoAsociado_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="DocumentosComite">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fechaCrea" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="usercrea" Type="Edm.String" MaxLength="255"/>
+                <Property Name="descripcion" Type="Edm.String" MaxLength="255"/>
+                <Property Name="fileName" Type="Edm.String"/>
+                <Property Name="document_name" Type="Edm.String"/>
+                <Property Name="document_key" Type="Edm.String"/>
+                <Property Name="document_type" Type="Edm.String"/>
+                <Property Name="type_mime" Type="Edm.String"/>
+                <Property Name="parameter_value" Type="Edm.String"/>
+                <Property Name="parameter_key" Type="Edm.String"/>
+                <Property Name="url" Type="Edm.String"/>
+                <NavigationProperty Name="idComiteAsociado" Relationship="api.DocumentosComite_idComiteAsociado" FromRole="DocumentosComite" ToRole="ComiteDeCompras"/>
+                <Property Name="idComiteAsociado_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="GuiaEstilosPADJ">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="visible" Type="Edm.Boolean"/>
+                <Property Name="campo" Type="Edm.String" MaxLength="100"/>
+                <Property Name="texto" Type="Edm.String" MaxLength="5000"/>
+            </EntityType>
+            <EntityType Name="UsuariosDirecAprovi">
+                <Key>
+                    <PropertyRef Name="correo"/>
+                </Key>
+                <Property Name="correo" Type="Edm.String" MaxLength="250" Nullable="false"/>
+                <Property Name="usuario" Type="Edm.String" MaxLength="30"/>
+                <Property Name="nombreUsuario" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="getResumenPorMes">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" Nullable="false"/>
+                <Property Name="fechaAprobacion" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="Anio" Type="Edm.Int32"/>
+                <Property Name="Mes" Type="Edm.Int32"/>
+                <Property Name="PadjsInicialesCount" Type="Edm.Int32"/>
+                <Property Name="PadjsInicialesImporte" Type="Edm.Decimal" Scale="2" Precision="18"/>
+                <Property Name="AmpliacionesCount" Type="Edm.Int32"/>
+                <Property Name="AmpliacionesImporte" Type="Edm.Decimal" Scale="2" Precision="18"/>
+                <Property Name="VersionesCount" Type="Edm.Int32"/>
+                <Property Name="VersionesImporte" Type="Edm.Decimal" Scale="2" Precision="18"/>
+            </EntityType>
+            <EntityType Name="LogsPadjsEstadoPADJ">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fechaCreaLog" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="orden" Type="Edm.Int32"/>
+                <Property Name="usuario" Type="Edm.String" MaxLength="50"/>
+                <Property Name="nombreUsuario" Type="Edm.String" MaxLength="200"/>
+                <Property Name="correo" Type="Edm.String" MaxLength="150"/>
+                <Property Name="accionEjecutada" Type="Edm.String" MaxLength="50"/>
+                <Property Name="nivelDeAutorizacion" Type="Edm.String" MaxLength="1"/>
+                <Property Name="etapaProceso" Type="Edm.String" MaxLength="50"/>
+                <Property Name="horaEnvio" Type="Edm.Time"/>
+                <Property Name="fechaEnvio" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="horaTratamiento" Type="Edm.Time"/>
+                <Property Name="fechaTratamiento" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="textoExplicativo" Type="Edm.String" MaxLength="250"/>
+                <Property Name="userCreaPADJ" Type="Edm.String" MaxLength="200"/>
+                <Property Name="numpadj" Type="Edm.Int32"/>
+                <Property Name="ampliac" Type="Edm.Int32"/>
+                <Property Name="version" Type="Edm.Int32"/>
+                <Property Name="descripcionPADJ" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="padjVersion" Type="Edm.String" MaxLength="200"/>
+                <Property Name="aprobProceso" Type="Edm.String" MaxLength="200"/>
+                <NavigationProperty Name="padjsLogs" Relationship="api.LogsPadjsEstadoPADJ_padjsLogs" FromRole="LogsPadjsEstadoPADJ" ToRole="Padjs"/>
+                <Property Name="padjsLogs_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="estadoPADJ" Relationship="api.LogsPadjsEstadoPADJ_estadoPADJ" FromRole="LogsPadjsEstadoPADJ" ToRole="Estados"/>
+                <Property Name="estadoPADJ_ID" Type="Edm.Int32"/>
+            </EntityType>
+            <EntityType Name="datosSolpedPadjsAprobadas">
+                <Key>
+                    <PropertyRef Name="idsolped"/>
+                </Key>
+                <Property Name="idsolped" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="numSolPed" Type="Edm.String" MaxLength="10"/>
+                <Property Name="numPosiSolPed" Type="Edm.String" MaxLength="10"/>
+                <Property Name="txtBreve" Type="Edm.String" MaxLength="255"/>
+                <Property Name="grupoArticulo" Type="Edm.String" MaxLength="100"/>
+                <Property Name="planCompras" Type="Edm.String" MaxLength="255"/>
+                <Property Name="sociedadSolped" Type="Edm.String" MaxLength="200"/>
+                <Property Name="codigoMaterial" Type="Edm.String" MaxLength="100"/>
+                <Property Name="cantSolPed" Type="Edm.String" MaxLength="30"/>
+                <Property Name="unidadMedida" Type="Edm.String" MaxLength="20"/>
+                <Property Name="coefiBaremo" Type="Edm.String" MaxLength="30"/>
+                <Property Name="codProveedor" Type="Edm.String" MaxLength="100"/>
+                <Property Name="proveedorDescr" Type="Edm.String" MaxLength="255"/>
+                <Property Name="preciProv" Type="Edm.String" MaxLength="30"/>
+                <Property Name="cantidaAdjudi" Type="Edm.String" MaxLength="30"/>
+                <Property Name="preTotal" Type="Edm.String" MaxLength="30"/>
+                <Property Name="moneda" Type="Edm.String" MaxLength="20"/>
+                <Property Name="controlCalif" Type="Edm.Boolean"/>
+                <Property Name="estadoControlPresupuesto" Type="Edm.String" MaxLength="255"/>
+                <Property Name="libroContratasInicio" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="libroContratasFin" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="datosPersonales" Type="Edm.Boolean"/>
+                <Property Name="personasContradas" Type="Edm.String" MaxLength="200"/>
+                <Property Name="precio" Type="Edm.String" MaxLength="30"/>
+                <Property Name="idpadj" Type="Edm.Guid"/>
+                <Property Name="numpadj" Type="Edm.Int32"/>
+                <Property Name="ampliac" Type="Edm.Int32"/>
+                <Property Name="version" Type="Edm.Int32"/>
+                <Property Name="usercrea" Type="Edm.String" MaxLength="30"/>
+                <Property Name="estadoPADJ" Type="Edm.Int32"/>
+                <Property Name="descripcionBreve" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="sociedad" Type="Edm.String" MaxLength="50"/>
+                <Property Name="fecCrea" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fecha_inicio" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fecha_fin" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="codCondic" Type="Edm.Boolean"/>
+                <Property Name="condicionantes" Type="Edm.String" MaxLength="150"/>
+                <NavigationProperty Name="codigo_Tipo" Relationship="api.datosSolpedPadjsAprobadas_codigo_Tipo" FromRole="datosSolpedPadjsAprobadas" ToRole="Tipo"/>
+                <Property Name="codigo_Tipo_ID" Type="Edm.Int32"/>
+                <NavigationProperty Name="codigo_Clase" Relationship="api.datosSolpedPadjsAprobadas_codigo_Clase" FromRole="datosSolpedPadjsAprobadas" ToRole="Clase"/>
+                <Property Name="codigo_Clase_ID" Type="Edm.Int32"/>
+                <Property Name="flagPADJSecreta" Type="Edm.Boolean"/>
+                <NavigationProperty Name="verTipoJustificacionVersion" Relationship="api.datosSolpedPadjsAprobadas_verTipoJustificacionVersion" FromRole="datosSolpedPadjsAprobadas" ToRole="JustificacionVersion"/>
+                <Property Name="verTipoJustificacionVersion_ID" Type="Edm.Int32"/>
+                <Property Name="licitacion" Type="Edm.String" MaxLength="50"/>
+                <Property Name="fechaPublicacionLicita" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="fechaAperturaOfer" Type="Edm.DateTime" sap:display-format="Date"/>
+                <NavigationProperty Name="modalidadContrata" Relationship="api.datosSolpedPadjsAprobadas_modalidadContrata" FromRole="datosSolpedPadjsAprobadas" ToRole="Modalidad"/>
+                <Property Name="modalidadContrata_ID" Type="Edm.Int32"/>
+                <Property Name="ofertasEnvioCorreo" Type="Edm.Boolean"/>
+                <Property Name="flagESG" Type="Edm.Boolean"/>
+                <Property Name="zimp_sobrecoste_ESG" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="zpercent_sobrecoste_ESG" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="zimp_sobrecoste" Type="Edm.String" MaxLength="19"/>
+                <Property Name="zsobrecoste" Type="Edm.String" MaxLength="7"/>
+                <Property Name="zznumpadjvin" Type="Edm.Int32"/>
+                <Property Name="zzampliazvin" Type="Edm.Int32"/>
+                <Property Name="zzversionvin" Type="Edm.Int32"/>
+                <Property Name="imp_comparaAct" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="imp_comparaAnt" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="inflacionPeriodo" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="inflacionPercent" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="imp_comparaPorcent" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="variacion" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="imp_variacion" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="evol_ipc" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="diferencia_ipc" Type="Edm.Decimal" Scale="2" Precision="15"/>
+                <Property Name="nivelDeAutorizacion" Type="Edm.String" MaxLength="1"/>
+                <Property Name="nivelDeAutorizacionFinal" Type="Edm.String" MaxLength="50"/>
+                <Property Name="fechaAprobacion" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="userPADJSecreta" Type="Edm.String" MaxLength="30"/>
+                <Property Name="estadoLicita" Type="Edm.String" MaxLength="50"/>
+                <Property Name="idAdju" Type="Edm.Guid"/>
+                <Property Name="codProveedorAdju" Type="Edm.String" MaxLength="150"/>
+                <Property Name="nombreProveedor" Type="Edm.String" MaxLength="255"/>
+                <Property Name="generarPedAdbierto" Type="Edm.Boolean"/>
+                <Property Name="generarPedToma" Type="Edm.Boolean"/>
+                <Property Name="zzsociedad" Type="Edm.String" MaxLength="4"/>
+                <Property Name="precioPedido" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="monedaAdju" Type="Edm.String" MaxLength="5"/>
+                <Property Name="vendedor" Type="Edm.String" MaxLength="100"/>
+                <Property Name="porcentDesvia" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="justDesvia" Type="Edm.String" MaxLength="100"/>
+                <Property Name="importeAdjudi" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="porcentAdjudi" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="clausulas" Type="Edm.String" MaxLength="5000"/>
+                <Property Name="clausulasSeleccionadas" Type="Edm.String" MaxLength="255"/>
+                <Property Name="numPedidoToma" Type="Edm.String" MaxLength="255"/>
+                <Property Name="numPedidoAbierto" Type="Edm.String" MaxLength="255"/>
+                <Property Name="estadoPedido" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ampImporteInicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteAnteriores" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteTotal" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampImporteTotalAmp" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ampPorcentImporteAnt" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ampPorcentPrecioPedido" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ampPorcentImpTotalAmp" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ampPorcentImpTotal" Type="Edm.String" MaxLength="255"/>
+                <Property Name="verAdjInicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verDesvioInicial" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="verDiferencia" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="flagCreadoPA" Type="Edm.String" MaxLength="255"/>
+                <Property Name="flagCreadoPN" Type="Edm.String" MaxLength="2555"/>
+                <Property Name="flagProovedorAnterior" Type="Edm.Boolean"/>
+                <Property Name="flagProovedorActual" Type="Edm.Boolean"/>
+                <Property Name="imputacionDesconocida" Type="Edm.Boolean"/>
+                <Property Name="flagVersionAnterior" Type="Edm.Boolean"/>
+                <Property Name="ofertas" Type="Edm.String"/>
+            </EntityType>
+            <ComplexType Name="oMessage">
+                <Property Name="code" Type="Edm.Int32"/>
+                <Property Name="message" Type="Edm.String" MaxLength="255"/>
+            </ComplexType>
+            <ComplexType Name="oRetryOrdes">
+                <Property Name="numpadj" Type="Edm.String"/>
+                <Property Name="ampliac" Type="Edm.String"/>
+                <Property Name="version" Type="Edm.String"/>
+                <Property Name="idAdjudica" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="aPADJsComiteConsejo">
+                <Property Name="idPADJ" Type="Edm.String"/>
+                <Property Name="consejoPadj_ID" Type="Edm.String"/>
+                <Property Name="numConAdm" Type="Edm.Int32"/>
+                <Property Name="paraAprobacionConsejoAdmin" Type="Edm.Boolean"/>
+                <Property Name="comitePadj_ID" Type="Edm.String"/>
+                <Property Name="numComCom" Type="Edm.Int32"/>
+                <Property Name="paraAprobacionComiteCompras" Type="Edm.Boolean"/>
+            </ComplexType>
+            <ComplexType Name="aPADJsDesvincularConsejo">
+                <Property Name="idPADJ" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="oDeleteVersion">
+                <Property Name="numpadj" Type="Edm.String"/>
+                <Property Name="ampliac" Type="Edm.String"/>
+                <Property Name="version" Type="Edm.String"/>
+                <Property Name="idPADJ" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="oAprobCP">
+                <Property Name="NumPADJ" Type="Edm.String"/>
+                <Property Name="Ampliac" Type="Edm.String"/>
+                <Property Name="Version" Type="Edm.String"/>
+                <Property Name="FechaInicio" Type="Edm.String"/>
+                <Property Name="FechaFin" Type="Edm.String"/>
+                <Property Name="DescBreve" Type="Edm.String"/>
+                <Property Name="ModContratacion" Type="Edm.String"/>
+                <Property Name="Email" Type="Edm.String"/>
+                <Property Name="CntrlToSolPADJ" Type="Collection(api.oSolpedCP)" Nullable="false"/>
+                <Property Name="CntrlToInfoPed" Type="Collection(api.oAcumuladoCP)" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="oSolpedCP">
+                <Property Name="Sociedad" Type="Edm.String"/>
+                <Property Name="Proveedor" Type="Edm.String"/>
+                <Property Name="Banfn" Type="Edm.String"/>
+                <Property Name="Bnfpo" Type="Edm.String"/>
+                <Property Name="NumServicio" Type="Edm.String"/>
+                <Property Name="NumMaterial" Type="Edm.String"/>
+                <Property Name="Txz01" Type="Edm.String"/>
+                <Property Name="CantidadAdj" Type="Edm.String"/>
+                <Property Name="Unidad" Type="Edm.String"/>
+                <Property Name="PrecioProv" Type="Edm.String"/>
+                <Property Name="Moneda" Type="Edm.String"/>
+                <Property Name="ImporteAdj" Type="Edm.String"/>
+                <Property Name="FechaEntrega" Type="Edm.String"/>
+                <Property Name="Baremo" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="oAcumuladoCP">
+                <Property Name="Sociedad" Type="Edm.String"/>
+                <Property Name="Proveedor" Type="Edm.String"/>
+                <Property Name="Desvio" Type="Edm.String"/>
+                <Property Name="ImpTotalAdj" Type="Edm.String"/>
+                <Property Name="Moneda" Type="Edm.String"/>
+                <Property Name="Vendedor" Type="Edm.String"/>
+                <Property Name="Codcondfact" Type="Edm.String"/>
+                <Property Name="Codcondenvi" Type="Edm.String"/>
+                <Property Name="Incoterms" Type="Edm.String"/>
+                <Property Name="Codconpago" Type="Edm.String"/>
+                <Property Name="Codconret" Type="Edm.String"/>
+                <Property Name="ClausuladoTxt" Type="Edm.String"/>
+                <Property Name="AcuerdosTxt" Type="Edm.String"/>
+                <Property Name="IntertecTxt" Type="Edm.String"/>
+                <Property Name="InteraprTxt" Type="Edm.String"/>
+                <Property Name="FlagGenPedAb" Type="Edm.Boolean"/>
+                <Property Name="FlagGenPedTom" Type="Edm.Boolean"/>
+            </ComplexType>
+            <ComplexType Name="oPADJPora">
+                <Property Name="NUMPADJ" Type="Edm.Int32"/>
+                <Property Name="AMPLIAC" Type="Edm.Int32"/>
+                <Property Name="VERSION" Type="Edm.Int32"/>
+                <Property Name="BAMPLIACION" Type="Edm.String"/>
+                <Property Name="BVERSION" Type="Edm.String"/>
+                <Property Name="DESCRIPCIONPADJ" Type="Edm.String"/>
+                <Property Name="FECCREA" Type="Edm.String"/>
+                <Property Name="HORACREA" Type="Edm.String"/>
+                <Property Name="USERCREA" Type="Edm.String"/>
+                <Property Name="USERLOAD" Type="Edm.String"/>
+                <Property Name="FECPUBLILIC" Type="Edm.String"/>
+                <Property Name="NUMPADJORI" Type="Edm.Int32"/>
+                <Property Name="AMPLIACORI" Type="Edm.Int32"/>
+                <Property Name="VERSIONORI" Type="Edm.Int32"/>
+                <Property Name="CODCONDIC" Type="Edm.String"/>
+                <Property Name="ZSOBRECOSTE" Type="Edm.String"/>
+                <Property Name="ZIMP_SOBRECOSTE" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="PERMITIRMODPREP" Type="Edm.String"/>
+                <Property Name="FECHA_INICIO" Type="Edm.String"/>
+                <Property Name="FECHA_FIN" Type="Edm.String"/>
+                <Property Name="EVOL_IPC" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="CODIGO_TIPO" Type="Edm.Int32"/>
+                <Property Name="CODIGO_CLASE" Type="Edm.Int32"/>
+                <Property Name="ZZSENDCARTAPES" Type="Edm.String"/>
+                <Property Name="ZZFECAPERTLIC" Type="Edm.String"/>
+                <Property Name="ZIMP_COMPARA" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ZVARIACION" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ZIMP_VARIACION" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ZZSOCIEDAD" Type="Edm.String"/>
+                <Property Name="LICITACION" Type="Edm.String"/>
+                <Property Name="JEFE_COMPRA" Type="Edm.String"/>
+                <Property Name="PLAN_COMPRAS" Type="Edm.String"/>
+                <Property Name="DESBREVESUM" Type="Edm.String"/>
+                <Property Name="DESADISUM" Type="Edm.String"/>
+                <Property Name="VI_JUSTAMPLI2" Type="Edm.String"/>
+                <Property Name="POANTECEDE" Type="Edm.String"/>
+                <Property Name="ANTECEDENTES" Type="Edm.String"/>
+                <Property Name="VI_JUST_INV_PROV" Type="Edm.String"/>
+                <Property Name="STRING_OFER_SOLIC2" Type="Edm.String"/>
+                <Property Name="VI_CRIT_ADJUDICA2" Type="Edm.String"/>
+                <Property Name="ANALISIS_ECO" Type="Edm.String"/>
+                <Property Name="JUSTIFICA_BREVE_STR" Type="Edm.String"/>
+                <Property Name="TOTALADJUDICACIONVERANTERIOR" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="NIVELAUTORIZACIONPORA" Type="Edm.Int32"/>
+                <Property Name="APROBPROCESOPORA" Type="Edm.Int32"/>
+                <Property Name="ACUMULADO" Type="Collection(api.oAcumuladoPora)" Nullable="false"/>
+                <Property Name="SOLPEDS" Type="Collection(api.oSolpedsPora)" Nullable="false"/>
+                <Property Name="OFERTAS" Type="Collection(api.oOfertasPora)" Nullable="false"/>
+                <Property Name="EFICIENCIAS" Type="Collection(api.oEficienciasPora)" Nullable="false"/>
+                <Property Name="PEDIDOS" Type="Collection(api.oPedidosPora)" Nullable="false"/>
+                <Property Name="AUTORIZACIONES" Type="Collection(api.oAutorizacionesPora)" Nullable="false"/>
+                <Property Name="PEDIDOSINICIAL" Type="Collection(api.oPedidosPora)" Nullable="false"/>
+                <Property Name="ACUMULADOVERSIONANT" Type="Collection(api.oAcumuladoPora)" Nullable="false"/>
+            </ComplexType>
+            <ComplexType Name="oAcumuladoPora">
+                <Property Name="LIFNR" Type="Edm.Int32"/>
+                <Property Name="ZZSOCIEDAD" Type="Edm.String"/>
+                <Property Name="NOMPROV" Type="Edm.String"/>
+                <Property Name="PRETADJT" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="DESVIAC" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="DESVJUS" Type="Edm.Int32"/>
+                <Property Name="PRETADJT2" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="WAERS" Type="Edm.String"/>
+                <Property Name="PRETADJTVERANT" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="DESVIACVERANT" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="PRETADJT2VERANT" Type="Edm.Decimal" Scale="2" Precision="14"/>
+            </ComplexType>
+            <ComplexType Name="oSolpedsPora">
+                <Property Name="BSERVICIO" Type="Edm.String"/>
+                <Property Name="BANFN" Type="Edm.Int32"/>
+                <Property Name="BNFPO" Type="Edm.Int32"/>
+                <Property Name="MATKL" Type="Edm.String"/>
+                <Property Name="MATNR" Type="Edm.Int32"/>
+                <Property Name="TXZ01" Type="Edm.String"/>
+                <Property Name="MENGE" Type="Edm.Int32"/>
+                <Property Name="MEINS" Type="Edm.String"/>
+                <Property Name="ZZG_INSTADES" Type="Edm.String"/>
+                <Property Name="CODPROV" Type="Edm.Int32"/>
+                <Property Name="NOMPROV" Type="Edm.String"/>
+                <Property Name="WAERS" Type="Edm.String"/>
+                <Property Name="PREPROV" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="CANTADJ" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="ZZSOCIEDAD" Type="Edm.String"/>
+                <Property Name="ZZBAREMO" Type="Edm.Decimal" Scale="2" Precision="14"/>
+                <Property Name="CRC" Type="Edm.String"/>
+                <Property Name="TXZ01_SOLPED" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="oOfertasPora">
+                <Property Name="LIFNR" Type="Edm.Int32"/>
+                <Property Name="NAME1" Type="Edm.String"/>
+                <Property Name="VALORTOTALOFERT" Type="Edm.Decimal" sap:variable-scale="true"/>
+                <Property Name="CURRENCY" Type="Edm.String"/>
+                <Property Name="INVALIDTEC" Type="Edm.String"/>
+                <Property Name="E_MAIL" Type="Edm.String"/>
+                <Property Name="NOMBRECORTO" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="oEficienciasPora">
+                <Property Name="CODEFIC" Type="Edm.String"/>
+                <Property Name="IMPORTE" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="oPedidosPora">
+                <Property Name="LIFNR" Type="Edm.Int32"/>
+                <Property Name="ZZSOCIEDAD" Type="Edm.String"/>
+                <Property Name="EBELN" Type="Edm.Int32"/>
+                <Property Name="BSART" Type="Edm.String"/>
+                <Property Name="VERKF" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="oAutorizacionesPora">
+                <Property Name="NIVEL" Type="Edm.String"/>
+                <Property Name="ESTADO" Type="Edm.String"/>
+                <Property Name="RESPONSABLE" Type="Edm.String"/>
+                <Property Name="FECHA_REC" Type="Edm.String"/>
+                <Property Name="HORA_REC" Type="Edm.String"/>
+                <Property Name="FECHA_EJE" Type="Edm.String"/>
+                <Property Name="HORA_EJE" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="AnularCancelar">
+                <Property Name="idPADJ" Type="Edm.String"/>
+                <Property Name="sAction" Type="Edm.String"/>
+                <Property Name="sUser" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="filterPADJsComiteConsejo">
+                <Property Name="filterFechaInicio" Type="Edm.String"/>
+                <Property Name="filterFechaFin" Type="Edm.String"/>
+                <Property Name="filterOption" Type="Edm.String"/>
+                <Property Name="filterPADJs" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="agruparDesagruparSolped">
+                <Property Name="action" Type="Edm.String"/>
+                <Property Name="ID" Type="Edm.String"/>
+            </ComplexType>
+            <Association Name="Eficiencias_descripcion">
+                <End Role="Eficiencias" Type="api.Eficiencias" Multiplicity="*"/>
+                <End Role="Parametrizaciones" Type="api.Parametrizaciones" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Parametrizaciones">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Eficiencias">
+                        <PropertyRef Name="descripcion_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Eficiencias_padjEficiencia">
+                <End Role="Eficiencias" Type="api.Eficiencias" Multiplicity="*"/>
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="Padjs">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Eficiencias">
+                        <PropertyRef Name="padjEficiencia_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Usuarios_aprobaNivlJefeDep">
+                <End Role="Usuarios" Type="api.Usuarios" Multiplicity="*"/>
+                <End Role="UsuariosJefeDepartamentos" Type="api.UsuariosJefeDepartamentos" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="UsuariosJefeDepartamentos">
+                        <PropertyRef Name="correo"/>
+                    </Principal>
+                    <Dependent Role="Usuarios">
+                        <PropertyRef Name="aprobaNivlJefeDep_correo"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="UsuariosJefeDepartamentos_aprobaNivlDirecAprov">
+                <End Role="UsuariosJefeDepartamentos" Type="api.UsuariosJefeDepartamentos" Multiplicity="*"/>
+                <End Role="UsuariosDirecAprovi" Type="api.UsuariosDirecAprovi" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="UsuariosDirecAprovi">
+                        <PropertyRef Name="correo"/>
+                    </Principal>
+                    <Dependent Role="UsuariosJefeDepartamentos">
+                        <PropertyRef Name="aprobaNivlDirecAprov_correo"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Padjs_estadoPADJ">
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="*"/>
+                <End Role="Estados" Type="api.Estados" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Estados">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Padjs">
+                        <PropertyRef Name="estadoPADJ_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Padjs_codigo_Tipo">
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="*"/>
+                <End Role="Tipo" Type="api.Tipo" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Tipo">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Padjs">
+                        <PropertyRef Name="codigo_Tipo_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Padjs_codigo_Clase">
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="*"/>
+                <End Role="Clase" Type="api.Clase" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Clase">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Padjs">
+                        <PropertyRef Name="codigo_Clase_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Padjs_modalidadContrata">
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="*"/>
+                <End Role="Modalidad" Type="api.Modalidad" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Modalidad">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Padjs">
+                        <PropertyRef Name="modalidadContrata_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Padjs_verTipoJustificacionVersion">
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="*"/>
+                <End Role="JustificacionVersion" Type="api.JustificacionVersion" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="JustificacionVersion">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Padjs">
+                        <PropertyRef Name="verTipoJustificacionVersion_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Padjs_comitePadj">
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="*"/>
+                <End Role="ComiteDeCompras" Type="api.ComiteDeCompras" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="ComiteDeCompras">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Padjs">
+                        <PropertyRef Name="comitePadj_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Padjs_consejoPadj">
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="*"/>
+                <End Role="ConsejoDeAdministracion" Type="api.ConsejoDeAdministracion" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="ConsejoDeAdministracion">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Padjs">
+                        <PropertyRef Name="consejoPadj_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Solpeds_padjSolpeds">
+                <End Role="Solpeds" Type="api.Solpeds" Multiplicity="*"/>
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="Padjs">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Solpeds">
+                        <PropertyRef Name="padjSolpeds_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="CuerpoVariantes_variantesPADJCuerpoVariantes">
+                <End Role="CuerpoVariantes" Type="api.CuerpoVariantes" Multiplicity="*"/>
+                <End Role="VariantesPajds" Type="api.VariantesPajds" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="VariantesPajds">
+                        <PropertyRef Name="nombreVariante"/>
+                        <PropertyRef Name="nombUsuario"/>
+                        <PropertyRef Name="aplicacion"/>
+                    </Principal>
+                    <Dependent Role="CuerpoVariantes">
+                        <PropertyRef Name="variantesPADJCuerpoVariantes_nombreVariante"/>
+                        <PropertyRef Name="variantesPADJCuerpoVariantes_nombUsuario"/>
+                        <PropertyRef Name="variantesPADJCuerpoVariantes_aplicacion"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="CuerpoVariantes_variantesSOLPEDCuerpoVariantes">
+                <End Role="CuerpoVariantes" Type="api.CuerpoVariantes" Multiplicity="*"/>
+                <End Role="VariantesSolpeds" Type="api.VariantesSolpeds" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="VariantesSolpeds">
+                        <PropertyRef Name="nombreVariante"/>
+                        <PropertyRef Name="nombUsuario"/>
+                        <PropertyRef Name="aplicacion"/>
+                    </Principal>
+                    <Dependent Role="CuerpoVariantes">
+                        <PropertyRef Name="variantesSOLPEDCuerpoVariantes_nombreVariante"/>
+                        <PropertyRef Name="variantesSOLPEDCuerpoVariantes_nombUsuario"/>
+                        <PropertyRef Name="variantesSOLPEDCuerpoVariantes_aplicacion"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Ofertas_padjOferta">
+                <End Role="Ofertas" Type="api.Ofertas" Multiplicity="*"/>
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="Padjs">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Ofertas">
+                        <PropertyRef Name="padjOferta_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="AdjudicadosProvSoci_padjAdjudica">
+                <End Role="AdjudicadosProvSoci" Type="api.AdjudicadosProvSoci" Multiplicity="*"/>
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="Padjs">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="AdjudicadosProvSoci">
+                        <PropertyRef Name="padjAdjudica_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="LibroContratas_adjudicaLibro">
+                <End Role="LibroContratas" Type="api.LibroContratas" Multiplicity="*"/>
+                <End Role="AdjudicadosProvSoci" Type="api.AdjudicadosProvSoci" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="AdjudicadosProvSoci">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="LibroContratas">
+                        <PropertyRef Name="adjudicaLibro_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Condiciones_condicFormaPago">
+                <End Role="Condiciones" Type="api.Condiciones" Multiplicity="*"/>
+                <End Role="FormasPago" Type="api.FormasPago" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="FormasPago">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Condiciones">
+                        <PropertyRef Name="condicFormaPago_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Condiciones_adjudiCondic">
+                <End Role="Condiciones" Type="api.Condiciones" Multiplicity="*"/>
+                <End Role="AdjudicadosProvSoci" Type="api.AdjudicadosProvSoci" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="AdjudicadosProvSoci">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Condiciones">
+                        <PropertyRef Name="adjudiCondic_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="PropuestasServicios_solpedPropuestasServi">
+                <End Role="PropuestasServicios" Type="api.PropuestasServicios" Multiplicity="*"/>
+                <End Role="Solpeds" Type="api.Solpeds" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="Solpeds">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="PropuestasServicios">
+                        <PropertyRef Name="solpedPropuestasServi_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="Pedidos_padjPedidos">
+                <End Role="Pedidos" Type="api.Pedidos" Multiplicity="*"/>
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="Padjs">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="Pedidos">
+                        <PropertyRef Name="padjPedidos_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="LogsPadjs_padjsLogs">
+                <End Role="LogsPadjs" Type="api.LogsPadjs" Multiplicity="*"/>
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="0..1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <ReferentialConstraint>
+                    <Principal Role="Padjs">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="LogsPadjs">
+                        <PropertyRef Name="padjsLogs_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="DocumentosPADJ_idPADJAsociada">
+                <End Role="DocumentosPADJ" Type="api.DocumentosPADJ" Multiplicity="*"/>
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Padjs">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="DocumentosPADJ">
+                        <PropertyRef Name="idPADJAsociada_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="DocumentosConsejo_idConsejoAsociado">
+                <End Role="DocumentosConsejo" Type="api.DocumentosConsejo" Multiplicity="*"/>
+                <End Role="ConsejoDeAdministracion" Type="api.ConsejoDeAdministracion" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="ConsejoDeAdministracion">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="DocumentosConsejo">
+                        <PropertyRef Name="idConsejoAsociado_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="DocumentosComite_idComiteAsociado">
+                <End Role="DocumentosComite" Type="api.DocumentosComite" Multiplicity="*"/>
+                <End Role="ComiteDeCompras" Type="api.ComiteDeCompras" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="ComiteDeCompras">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="DocumentosComite">
+                        <PropertyRef Name="idComiteAsociado_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="LogsPadjsEstadoPADJ_padjsLogs">
+                <End Role="LogsPadjsEstadoPADJ" Type="api.LogsPadjsEstadoPADJ" Multiplicity="*"/>
+                <End Role="Padjs" Type="api.Padjs" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Padjs">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="LogsPadjsEstadoPADJ">
+                        <PropertyRef Name="padjsLogs_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="LogsPadjsEstadoPADJ_estadoPADJ">
+                <End Role="LogsPadjsEstadoPADJ" Type="api.LogsPadjsEstadoPADJ" Multiplicity="*"/>
+                <End Role="Estados" Type="api.Estados" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Estados">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="LogsPadjsEstadoPADJ">
+                        <PropertyRef Name="estadoPADJ_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="datosSolpedPadjsAprobadas_codigo_Tipo">
+                <End Role="datosSolpedPadjsAprobadas" Type="api.datosSolpedPadjsAprobadas" Multiplicity="*"/>
+                <End Role="Tipo" Type="api.Tipo" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Tipo">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="datosSolpedPadjsAprobadas">
+                        <PropertyRef Name="codigo_Tipo_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="datosSolpedPadjsAprobadas_codigo_Clase">
+                <End Role="datosSolpedPadjsAprobadas" Type="api.datosSolpedPadjsAprobadas" Multiplicity="*"/>
+                <End Role="Clase" Type="api.Clase" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Clase">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="datosSolpedPadjsAprobadas">
+                        <PropertyRef Name="codigo_Clase_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="datosSolpedPadjsAprobadas_verTipoJustificacionVersion">
+                <End Role="datosSolpedPadjsAprobadas" Type="api.datosSolpedPadjsAprobadas" Multiplicity="*"/>
+                <End Role="JustificacionVersion" Type="api.JustificacionVersion" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="JustificacionVersion">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="datosSolpedPadjsAprobadas">
+                        <PropertyRef Name="verTipoJustificacionVersion_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="datosSolpedPadjsAprobadas_modalidadContrata">
+                <End Role="datosSolpedPadjsAprobadas" Type="api.datosSolpedPadjsAprobadas" Multiplicity="*"/>
+                <End Role="Modalidad" Type="api.Modalidad" Multiplicity="0..1"/>
+                <ReferentialConstraint>
+                    <Principal Role="Modalidad">
+                        <PropertyRef Name="ID"/>
+                    </Principal>
+                    <Dependent Role="datosSolpedPadjsAprobadas">
+                        <PropertyRef Name="modalidadContrata_ID"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Annotations Target="api.Eficiencias/fechaCrea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.Padjs/horaCreacion" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.Padjs/fecCrea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.Pedidos/fechaCrea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.LogsPadjs/fechaCreaLog" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.LogsProcesoAutomatico/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="api.LogsProcesoAutomatico/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="api.LogsProcesoAutomatico/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="api.LogsProcesoAutomatico/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="api.LogsCreaccionPedidos/fecha" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.LogsCreaccionPedidos/hora" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.LogsCreaccionPedidos/createAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.LogsChangesPadj/createAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.LogsEnvioCorreo/createAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.DocumentosPADJ/fechaCrea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.DocumentosConsejo/fechaCrea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.DocumentosComite/fechaCrea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.EntityContainer/getResumenPorMes" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="api.LogsPadjsEstadoPADJ/fechaCreaLog" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.datosSolpedPadjsAprobadas/fecCrea" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+            <Annotations Target="api.datosSolpedPadjsAprobadas/ofertas" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.Computed" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,11 @@
+{
+  "name": "parametrizacion-approuter",
+  "version": "1.0.0",
+  "description": "Central App Router for Parametrización Apps",
+  "dependencies": {
+    "@sap/approuter": "^14.1.0"
+  },
+  "scripts": {
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  }
+}

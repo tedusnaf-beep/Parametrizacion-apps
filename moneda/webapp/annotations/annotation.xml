@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+
+    <!-- Vocabularios necesarios en V2 -->
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Communication.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Capabilities.xml">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities" />
+    </edmx:Reference>
+
+    <!-- Referencia a tu metadata V2 -->
+    <edmx:Reference Uri="/v2/api/$metadata">
+        <edmx:Include Namespace="api"/>
+    </edmx:Reference>
+
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">           
+
+            <!-- Encabezado del Object Page -->
+            <Annotations Target="api.Moneda">
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Moneda"/>
+                        <PropertyValue Property="TypeNamePlural" String="Monedas"/>
+
+                        <!-- Título: nombre de la divisa -->
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="divisa"/>
+                            </Record>
+                        </PropertyValue>                     
+
+                    </Record>
+                </Annotation>
+
+                <!-- LineItem (List Report) -->
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="ID"/>
+                            <PropertyValue Property="Value" Path="ID"/>
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Divisa"/>
+                            <PropertyValue Property="Value" Path="divisa"/>
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Tipo de cambio"/>
+                            <PropertyValue Property="Value" Path="conversion"/>
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Visible"/>
+                            <PropertyValue Property="Value" Path="visible"/>
+                        </Record>
+
+                    </Collection>
+                </Annotation>
+
+                <!-- Selection Fields (filtros del LR) -->
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>divisa</PropertyPath>
+                        <PropertyPath>visible</PropertyPath>
+                    </Collection>
+                </Annotation>
+
+                <!-- FieldGroup principal de la Object Page -->
+                <Annotation Term="UI.FieldGroup" Qualifier="Main">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="ID"/>
+                                    <PropertyValue Property="Value" Path="ID"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Divisa"/>
+                                    <PropertyValue Property="Value" Path="divisa"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Tipo de cambio"/>
+                                    <PropertyValue Property="Value" Path="conversion"/>
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Visible"/>
+                                    <PropertyValue Property="Value" Path="visible"/>
+                                </Record>
+
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Faceta principal -->
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="GeneralInfo"/>
+                            <PropertyValue Property="Label" String="Información general"/>
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Main"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+            </Annotations>
+
+            <!-- Etiquetas para campos -->
+            <Annotations Target="api.Moneda/ID">
+                <Annotation Term="Common.Label" String="ID"/>
+            </Annotations>
+
+            <Annotations Target="api.Moneda/divisa">
+                <Annotation Term="Common.Label" String="Divisa"/>
+            </Annotations>
+
+            <Annotations Target="api.Moneda/conversion">
+                <Annotation Term="Common.Label" String="Tipo de cambio"/>
+            </Annotations>
+
+            <Annotations Target="api.Moneda/visible">
+                <Annotation Term="Common.Label" String="Visible"/>
+            </Annotations>
+
+            <Annotations Target="api.EntityContainer/Moneda">
+                <Annotation Term="Capabilities.SearchRestrictions">
+                    <Record Type="Capabilities.SearchRestrictionsType">
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+
+        </Schema>
+    </edmx:DataServices>
+
+</edmx:Edmx>

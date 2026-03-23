@@ -1,0 +1,120 @@
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/aprobacion/(.*)$",
+      "target": "/$1",
+      "destination": "aprobacion",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/avisosproveedores/(.*)$",
+      "target": "/$1",
+      "destination": "avisosproveedores",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/avisossolped/(.*)$",
+      "target": "/$1",
+      "destination": "avisossolped",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/clase/(.*)$",
+      "target": "/$1",
+      "destination": "clase",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/compradortrabajoterceros/(.*)$",
+      "target": "/$1",
+      "destination": "compradortrabajoterceros",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/emailtemplates/(.*)$",
+      "target": "/$1",
+      "destination": "emailtemplates",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/formaspago/(.*)$",
+      "target": "/$1",
+      "destination": "formaspago",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/justificacionversion/(.*)$",
+      "target": "/$1",
+      "destination": "justificacionversion",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/mailsatenea/(.*)$",
+      "target": "/$1",
+      "destination": "mailsatenea",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/marcarincompleta/(.*)$",
+      "target": "/$1",
+      "destination": "marcarincompleta",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/moneda/(.*)$",
+      "target": "/$1",
+      "destination": "moneda",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/parametrizaciones/(.*)$",
+      "target": "/$1",
+      "destination": "parametrizaciones",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/plazos/(.*)$",
+      "target": "/$1",
+      "destination": "plazos",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/textoautomatizaciones/(.*)$",
+      "target": "/$1",
+      "destination": "textoautomatizaciones",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/tipo/(.*)$",
+      "target": "/$1",
+      "destination": "tipo",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/usuarios/(.*)$",
+      "target": "/$1",
+      "destination": "usuarios",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/usuariosdireaprovi/(.*)$",
+      "target": "/$1",
+      "destination": "usuariosdireaprovi",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/usuariouoexp/(.*)$",
+      "target": "/$1",
+      "destination": "usuariouoexp",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/(.*)$",
+      "target": "/$1",
+      "localDir": ".",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}

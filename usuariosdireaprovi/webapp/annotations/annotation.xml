@@ -1,0 +1,130 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Communication.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication" />
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Capabilities.xml">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/v2/api/$metadata">
+        <edmx:Include Namespace="api" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+            <Annotations Target="api.UsuariosDirecAprovi">
+                <!-- Encabezado del Object Page -->
+                <Annotation Term="UI.HeaderInfo">
+                    <Record Type="UI.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Usuario Dirección Aprovisionamiento" />
+                        <PropertyValue Property="TypeNamePlural" String="Usuarios Dirección Aprovisionamiento" />
+
+                        <!-- Título: nombreUsuario -->
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="nombreUsuario" />
+                            </Record>
+                        </PropertyValue>
+
+                        <!-- Descripción: correo -->
+                        <PropertyValue Property="Description">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="correo" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- LineItem (List Report) -->
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Correo" />
+                            <PropertyValue Property="Value" Path="correo" />
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Usuario" />
+                            <PropertyValue Property="Value" Path="usuario" />
+                        </Record>
+
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Nombre" />
+                            <PropertyValue Property="Value" Path="nombreUsuario" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+
+                <!-- Campos de filtro -->
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>correo</PropertyPath>
+                        <PropertyPath>usuario</PropertyPath>
+                        <PropertyPath>nombreUsuario</PropertyPath>
+                    </Collection>
+                </Annotation>
+
+                <!-- FieldGroup principal -->
+                <Annotation Term="UI.FieldGroup" Qualifier="Main">
+                    <Record Type="UI.FieldGroupType">
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Correo" />
+                                    <PropertyValue Property="Value" Path="correo" />
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Usuario" />
+                                    <PropertyValue Property="Value" Path="usuario" />
+                                </Record>
+
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Nombre de Usuario" />
+                                    <PropertyValue Property="Value" Path="nombreUsuario" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+
+                <!-- Facetas del Object Page -->
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="ID" String="GeneralInformation" />
+                            <PropertyValue Property="Label" String="Información General" />
+                            <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Main" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+
+            <!-- Etiquetas -->
+            <Annotations Target="api.UsuariosDirecAprovi/correo">
+                <Annotation Term="Common.Label" String="Correo" />
+            </Annotations>
+
+            <Annotations Target="api.UsuariosDirecAprovi/usuario">
+                <Annotation Term="Common.Label" String="Usuario" />
+            </Annotations>
+
+            <Annotations Target="api.UsuariosDirecAprovi/nombreUsuario">
+                <Annotation Term="Common.Label" String="Nombre de Usuario" />
+            </Annotations>
+            
+
+            <Annotations Target="api.EntityContainer/UsuariosDirecAprovi">
+                <Annotation Term="Capabilities.SearchRestrictions">
+                    <Record Type="Capabilities.SearchRestrictionsType">
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,7 @@
+{
+  "xsappname": "comredeiaparametrizacion-approuter",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of central app router",
+  "scopes": [],
+  "role-templates": []
+}

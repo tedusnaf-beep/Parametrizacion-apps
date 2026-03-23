@@ -1,0 +1,30 @@
+_schema-version: "3.2"
+ID: comredeiaparametrizacion-approuter
+description: Central App Router for Parametrización Apps
+version: 0.0.1
+modules:
+- name: comredeiaparametrizacion-approuter
+  type: nodejs
+  path: .
+  parameters:
+    memory: 256M
+    disk-quota: 512M
+  requires:
+  - name: comredeiaparametrizacion-approuter-uaa
+  - name: comredeiaparametrizacion-approuter-destination-service
+  build-parameters:
+    builder: npm
+resources:
+- name: comredeiaparametrizacion-approuter-uaa
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: comredeiaparametrizacion-approuter-xsuaa-service
+    service-plan: application
+- name: comredeiaparametrizacion-approuter-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: destination
+    service-name: comredeiaparametrizacion-approuter-destination-service
+    service-plan: lite

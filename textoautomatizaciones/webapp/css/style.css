@@ -1,0 +1,121 @@
+.sapMBtnEmphasized,
+.sapMBtnEmphasized .sapMBtnInner {
+  background-color: #003C6E !important;
+  border-color: #50D2D2 !important;
+  color: white !important;
+}
+.sapMBtnEmphasized:hover,
+.sapMBtnEmphasized:hover .sapMBtnInner {
+  background-color: #002646 !important;
+}
+
+.sapFDynamicPageTitle {
+  background-color: #003C6E !important;
+  background-image: url('./img/LogoRedeiaColor.png') !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: auto 50% !important; 
+}
+
+.sapFDynamicPageTitleMainHeading.sapMTitle,
+.sapFDynamicPageTitle .sapMTitle {
+  color: white !important;  
+}
+
+.sapMList .sapMListItem {
+  border-bottom: 1px solid #9BAAB4 !important;
+}
+
+.sapMBtnIcon {
+  color: #003C6E !important;
+}
+
+.sapMBtnDefault,
+.sapMBtnDefault .sapMBtnInner {
+  background-color: #ffffff !important;
+  color: #003C6E !important;
+  border: 1px solid #50D2D2 !important;
+}
+
+.sapMBtnDefault:hover,
+.sapMBtnDefault:hover .sapMBtnInner {
+  background-color: #50D2D2 !important;
+  color: white !important;
+}
+
+.sapMBtnContent bdi,
+.sapMBtnText bdi {
+  color: #003C6E !important;
+}
+
+
+.sapMBtnEmphasized,
+.sapMBtnEmphasized .sapMBtnInner,
+.sapMBtnEmphasized .sapMBtnContent,
+.sapMBtnEmphasized bdi,
+.sapMBtnEmphasized .sapMBtnText {
+  color: white !important;
+}
+
+
+.sapMBtnEmphasized:hover,
+.sapMBtnEmphasized:hover .sapMBtnInner,
+.sapMBtnEmphasized:hover .sapMBtnContent,
+.sapMBtnEmphasized:hover bdi {
+  color: white !important;
+}
+
+/* Botones NAVEGACIÓN FCL - FullScreen y Close (EXACTOS) */
+[id*="FCLStandardAction::FullScreen"] ,
+[id*="FCLStandardAction::Close"] ,
+[id*="::FCLStandardAction"] .sapMBtnTransparent {
+  background: transparent !important;
+  border: none !important;
+  opacity: 1 !important;
+}
+
+[id*="FCLStandardAction::FullScreen"] .sapMBtnInner,
+[id*="FCLStandardAction::Close"] .sapMBtnInner {
+  background: transparent !important;
+  color: #50D2D2 !important; 
+}
+
+[id*="FCLStandardAction"] .sapUiIcon,
+[id*="FCLStandardAction"] .sapMBtnIcon {
+  color: #50D2D2 !important;
+}
+
+[id*="FCLStandardAction"] .sapMBtnTransparent:hover .sapMBtnInner {
+  background-color: rgba(80,210,210,0.2) !important;
+  color: #003C6E !important;
+}
+
+
+/* ===== Visibilidad de iconos en la cabecera ===== */
+
+/* En la cabecera, pon los iconos en cian (o blanco) para que contrasten con #003C6E */
+.sapFDynamicPageTitle .sapMBtnIcon,
+.sapFDynamicPageTitle .sapUiIcon {
+  color: #50D2D2 !important; /* o white */
+}
+
+/* Botones transparentes de acciones FCL (Maximizar/Cerrar) dentro de la cabecera */
+.sapFDynamicPageTitle .sapMBtnTransparent .sapMBtnInner {
+  background: transparent !important;
+  color: #50D2D2 !important;      /* Asegura color de texto/icono */
+  border: none !important;
+}
+
+/* Hover con feedback visual y contraste suficiente */
+.sapFDynamicPageTitle .sapMBtnTransparent:hover .sapMBtnInner {
+  background-color: rgba(80,210,210,0.2)
+}
+
+
+[id*="template::Share"] {
+  display: none !important;
+}
+
+
+
+
