@@ -3,111 +3,144 @@
   "authenticationMethod": "route",
   "routes": [
     {
+      "source": "^/[^/]+/resources/(.*)$",
+      "target": "/resources/$1",
+      "authenticationType": "none",
+      "destination": "ui5"
+    },
+    {
+      "source": "^/[^/]+/test-resources/(.*)$",
+      "target": "/test-resources/$1",
+      "authenticationType": "none",
+      "destination": "ui5"
+    },
+    {
+      "source": "^/[^/]+/odata/(.*)$",
+      "target": "/odata/$1",
+      "destination": "PlanComprasOAUTH",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/[^/]+/v2/(.*)$",
+      "target": "/v2/$1",
+      "destination": "AdjudicacionOAUTH",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/v2/(.*)$",
+      "target": "/v2/$1",
+      "destination": "AdjudicacionOAUTH",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
       "source": "^/aprobacion/(.*)$",
-      "target": "/$1",
-      "destination": "aprobacion",
+      "target": "/comredeiaparametrizacionaprobacion/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/avisosproveedores/(.*)$",
-      "target": "/$1",
-      "destination": "avisosproveedores",
+      "target": "/comredeiaparametrizacionavisosproveedores/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/avisossolped/(.*)$",
-      "target": "/$1",
-      "destination": "avisossolped",
+      "target": "/comredeiaparametrizacionavisossolped/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/clase/(.*)$",
-      "target": "/$1",
-      "destination": "clase",
+      "target": "/comredeiaparametrizacionclase/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/compradortrabajoterceros/(.*)$",
-      "target": "/$1",
-      "destination": "compradortrabajoterceros",
+      "target": "/comredeiaparametrizacioncompradortrabajoterceros/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/emailtemplates/(.*)$",
-      "target": "/$1",
-      "destination": "emailtemplates",
+      "target": "/comredeiaparametrizacionemailtemplates/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/formaspago/(.*)$",
-      "target": "/$1",
-      "destination": "formaspago",
+      "target": "/comredeiaparametrizacionformaspago/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/justificacionversion/(.*)$",
-      "target": "/$1",
-      "destination": "justificacionversion",
+      "target": "/comredeiaparametrizacionjustificacionversion/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/mailsatenea/(.*)$",
-      "target": "/$1",
-      "destination": "mailsatenea",
+      "target": "/comredeiaparametrizacionmailsatenea/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/marcarincompleta/(.*)$",
-      "target": "/$1",
-      "destination": "marcarincompleta",
+      "target": "/comredeiaparametrizacionmarcarincompleta/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/moneda/(.*)$",
-      "target": "/$1",
-      "destination": "moneda",
+      "target": "/comredeiaparametrizacionmoneda/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/parametrizaciones/(.*)$",
-      "target": "/$1",
-      "destination": "parametrizaciones",
+      "target": "/comredeiaparametrizacionparametrizaciones/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/plazos/(.*)$",
-      "target": "/$1",
-      "destination": "plazos",
+      "target": "/comredeiaparametrizacionplazos/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/textoautomatizaciones/(.*)$",
-      "target": "/$1",
-      "destination": "textoautomatizaciones",
+      "target": "/comredeiaparametrizaciontextoautomatizaciones/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/tipo/(.*)$",
-      "target": "/$1",
-      "destination": "tipo",
+      "target": "/comredeiaparametrizaciontipo/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/usuarios/(.*)$",
-      "target": "/$1",
-      "destination": "usuarios",
+      "target": "/comredeiaparametrizacionusuarios/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/usuariosdireaprovi/(.*)$",
-      "target": "/$1",
-      "destination": "usuariosdireaprovi",
+      "target": "/comredeiaparametrizacionusuariosdireaprovi/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {
       "source": "^/usuariouoexp/(.*)$",
-      "target": "/$1",
-      "destination": "usuariouoexp",
+      "target": "/comredeiaparametrizacionusuariouoexp/$1",
+      "service": "html5-apps-repo-rt",
       "authenticationType": "xsuaa"
     },
     {

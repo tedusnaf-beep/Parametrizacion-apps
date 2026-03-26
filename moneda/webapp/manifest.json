@@ -163,6 +163,6 @@
   },
   "sap.cloud": {
     "public": true,
-    "service": "comredeiaparametrizacionmoneda"
+    "service": "comredeiaparametrizacion"
   }
 }

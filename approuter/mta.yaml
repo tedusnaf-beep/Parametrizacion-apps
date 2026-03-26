@@ -1,30 +1,386 @@
-_schema-version: "3.2"
-ID: comredeiaparametrizacion-approuter
-description: Central App Router for Parametrización Apps
+﻿_schema-version: "3.2"
+ID: comredeiaparametrizacion
+description: Central App Router for all ParametrizaciÃ³n Apps
 version: 0.0.1
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+
 modules:
-- name: comredeiaparametrizacion-approuter
-  type: nodejs
-  path: .
-  parameters:
-    memory: 256M
-    disk-quota: 512M
-  requires:
-  - name: comredeiaparametrizacion-approuter-uaa
-  - name: comredeiaparametrizacion-approuter-destination-service
-  build-parameters:
-    builder: npm
+
+  
+  # APPROUTER CENTRAL
+  - name: comredeiaparametrizacion-approuter
+    type: nodejs
+    path: .
+    parameters:
+      memory: 256M
+      disk-quota: 512M
+    requires:
+      - name: comredeiaparametrizacion-uaa
+      - name: comredeiaparametrizacion-destination-service
+      - name: comredeiaparametrizacion-html5-repo-runtime
+    build-parameters:
+      builder: npm
+
+  
+  - name: comredeiaparametrizacion-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: comredeiaparametrizacion-destination-service
+        parameters:
+          content-target: true
+      - name: comredeiaparametrizacion-html5-repo-host
+        parameters:
+          service-key:
+            name: comredeiaparametrizacion-html5-repo-host-key
+      - name: comredeiaparametrizacion-uaa
+        parameters:
+          service-key:
+            name: comredeiaparametrizacion-uaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: comredeiaparametrizacion_html_repo_host
+              ServiceInstanceName: comredeiaparametrizacion-html5-service
+              ServiceKeyName: comredeiaparametrizacion-html5-repo-host-key
+              sap.cloud.service: comredeiaparametrizacion
+            - Authentication: OAuth2UserTokenExchange
+              Name: comredeiaparametrizacion_uaa
+              ServiceInstanceName: comredeiaparametrizacion-xsuaa-service
+              ServiceKeyName: comredeiaparametrizacion-uaa-key
+              sap.cloud.service: comredeiaparametrizacion
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+
+  # APP CONTENT (sube todos los ZIPs al html5-repo-host compartido)
+  - name: comredeiaparametrizacion-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: comredeiaparametrizacion-html5-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - comredeiaparametrizacionaprobacion.zip
+          name: comredeiaparametrizacionaprobacion
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionavisosproveedores.zip
+          name: comredeiaparametrizacionavisosproveedores
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionavisossolped.zip
+          name: comredeiaparametrizacionavisossolped
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionclase.zip
+          name: comredeiaparametrizacionclase
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacioncompradortrabajoterceros.zip
+          name: comredeiaparametrizacioncompradortrabajoterceros
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionemailtemplates.zip
+          name: comredeiaparametrizacionemailtemplates
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionformaspago.zip
+          name: comredeiaparametrizacionformaspago
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionjustificacionversion.zip
+          name: comredeiaparametrizacionjustificacionversion
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionmailsatenea.zip
+          name: comredeiaparametrizacionmailsatenea
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionmarcarincompleta.zip
+          name: comredeiaparametrizacionmarcarincompleta
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionmoneda.zip
+          name: comredeiaparametrizacionmoneda
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionparametrizaciones.zip
+          name: comredeiaparametrizacionparametrizaciones
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionplazos.zip
+          name: comredeiaparametrizacionplazos
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizaciontextoautomatizaciones.zip
+          name: comredeiaparametrizaciontextoautomatizaciones
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizaciontipo.zip
+          name: comredeiaparametrizaciontipo
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionusuarios.zip
+          name: comredeiaparametrizacionusuarios
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionusuariosdireaprovi.zip
+          name: comredeiaparametrizacionusuariosdireaprovi
+          target-path: resources/
+        - artifacts:
+            - comredeiaparametrizacionusuariouoexp.zip
+          name: comredeiaparametrizacionusuariouoexp
+          target-path: resources/
+
+  # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  # MÃ“DULOS HTML5 â€” Una entrada por cada aplicaciÃ³n
+  # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  - name: comredeiaparametrizacionaprobacion
+    type: html5
+    path: ../aprobacion
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionavisosproveedores
+    type: html5
+    path: ../avisosproveedores
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionavisossolped
+    type: html5
+    path: ../avisossolped
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionclase
+    type: html5
+    path: ../clase
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacioncompradortrabajoterceros
+    type: html5
+    path: ../compradortrabajoterceros
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionemailtemplates
+    type: html5
+    path: ../emailtemplates
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionformaspago
+    type: html5
+    path: ../formaspago
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionjustificacionversion
+    type: html5
+    path: ../justificacionversion
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionmailsatenea
+    type: html5
+    path: ../mailsatenea
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionmarcarincompleta
+    type: html5
+    path: ../marcarincompleta
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionmoneda
+    type: html5
+    path: ../moneda
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionparametrizaciones
+    type: html5
+    path: ../parametrizaciones
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionplazos
+    type: html5
+    path: ../plazos
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizaciontextoautomatizaciones
+    type: html5
+    path: ../textoautomatizaciones
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizaciontipo
+    type: html5
+    path: ../tipo
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionusuarios
+    type: html5
+    path: ../usuarios
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionusuariosdireaprovi
+    type: html5
+    path: ../usuariosdireaprovi
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: comredeiaparametrizacionusuariouoexp
+    type: html5
+    path: ../usuariouoexp
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install --legacy-peer-deps
+        - npm run build:cf
+      supported-platforms: []
+
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# RESOURCES â€” Servicios compartidos (1 XSUAA, 1 Destination, 1 HTML5 Repo)
+# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 resources:
-- name: comredeiaparametrizacion-approuter-uaa
-  type: org.cloudfoundry.managed-service
-  parameters:
-    path: ./xs-security.json
-    service: xsuaa
-    service-name: comredeiaparametrizacion-approuter-xsuaa-service
-    service-plan: application
-- name: comredeiaparametrizacion-approuter-destination-service
-  type: org.cloudfoundry.managed-service
-  parameters:
-    service: destination
-    service-name: comredeiaparametrizacion-approuter-destination-service
-    service-plan: lite
+  - name: comredeiaparametrizacion-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./xs-security.json
+      service: xsuaa
+      service-name: comredeiaparametrizacion-xsuaa-service
+      service-plan: application
+
+  - name: comredeiaparametrizacion-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+            existing_destinations_policy: update
+        version: 1.0.0
+      service: destination
+      service-name: comredeiaparametrizacion-destination-service
+      service-plan: lite
+
+  - name: comredeiaparametrizacion-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: comredeiaparametrizacion-html5-service
+      service-plan: app-host
+
+  - name: comredeiaparametrizacion-html5-repo-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: comredeiaparametrizacion-html5-runtime
+      service-plan: app-runtime

@@ -1,7 +1,13 @@
 {
-  "xsappname": "comredeiaparametrizacion-approuter",
+  "xsappname": "comredeiaparametrizacion",
   "tenant-mode": "dedicated",
-  "description": "Security profile of central app router",
+  "description": "Security profile of central app router for all Parametrización apps",
   "scopes": [],
-  "role-templates": []
+  "role-templates": [],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.cfapps.eu10.hana.ondemand.com/**",
+      "https://*.cfapps.eu20.hana.ondemand.com/**"
+    ]
+  }
 }

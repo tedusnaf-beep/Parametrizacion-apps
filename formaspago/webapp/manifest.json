@@ -161,6 +161,6 @@
   },
   "sap.cloud": {
     "public": true,
-    "service": "comredeiaparametrizacionformaspago"
+    "service": "comredeiaparametrizacion"
   }
 }

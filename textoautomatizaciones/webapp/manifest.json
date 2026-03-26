@@ -161,6 +161,6 @@
   },
   "sap.cloud": {
     "public": true,
-    "service": "comredeiaparametrizaciontextoautomatizaciones"
+    "service": "comredeiaparametrizacion"
   }
 }
